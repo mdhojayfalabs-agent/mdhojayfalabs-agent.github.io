@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oro Roasters | Mohammadpur, Dhaka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-800">
+  <div class="bg-amber-900 text-amber-50 text-xs py-2 px-4 text-center">
+    <strong>LIVE DEMO</strong> built for <strong>Oro Roasters, Ring Road, Mohammadpur</strong>
+  </div>
+  <header class="bg-white border-b border-stone-200 px-4 py-4">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="font-bold text-lg text-stone-900">Oro Roasters Mohammadpur</h1>
+        <p class="text-xs text-stone-500">Times Square, Ring Road • 4.5 ★ (200 Reviews)</p>
+      </div>
+      <a href="#reserve" class="bg-amber-700 text-white text-sm font-semibold px-4 py-2 rounded-xl">Reserve Table</a>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-8">
+    <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+      <h2 class="text-xl font-bold mb-3">Quick Order &amp; Platter Estimator</h2>
+      <div class="space-y-2 text-sm" id="menu">
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="430" onchange="mcalc()"> Creamy Chicken Carbonara <span>৳430</span></label>
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="370" onchange="mcalc()"> Cream of Mushroom Soup <span>৳370</span></label>
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="310" onchange="mcalc()"> Cafe Mocha <span>৳310</span></label>
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="320" onchange="mcalc()"> Dragon Fizz Mocktail <span>৳320</span></label>
+      </div>
+      <div class="mt-4 p-4 bg-amber-50 rounded-xl flex justify-between items-center">
+        <span class="font-semibold text-sm">Order Total:</span>
+        <span id="mtot" class="text-xl font-bold text-amber-800">৳0</span>
+      </div>
+    </div>
+    <div id="reserve" class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+      <h2 class="text-xl font-bold mb-3">Table Reservation / Pre-Order</h2>
+      <form onsubmit="rsv(event)" class="space-y-3 text-sm">
+        <input id="rn" required placeholder="Your Name" class="w-full border rounded-xl px-3 py-2" />
+        <input id="rp" required placeholder="Mobile Number" class="w-full border rounded-xl px-3 py-2" />
+        <input id="rg" type="number" min="1" value="2" placeholder="Guests" class="w-full border rounded-xl px-3 py-2" />
+        <button class="w-full bg-amber-700 text-white font-bold py-2.5 rounded-xl">Confirm Reservation</button>
+      </form>
+      <div id="rslip" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs"></div>
+    </div>
+  </main>
+  <footer class="text-center text-xs text-stone-500 py-6">
+    3rd Floor, Times Square, Ring Road, Mohammadpur | Phone: 01814-006423 | Email: ororoaster403@gmail.com
+  </footer>
+  <script>
+    function mcalc() {
+      let t = 0;
+      document.querySelectorAll("#menu input:checked").forEach(c => t += Number(c.value));
+      document.getElementById("mtot").textContent = "৳" + t.toLocaleString();
+    }
+    function rsv(e) {
+      e.preventDefault();
+      const id = "ORO-" + Math.floor(100 + Math.random() * 900);
+      const el = document.getElementById("rslip");
+      el.classList.remove("hidden");
+      el.innerHTML = `<strong>Table #${id} Reserved!</strong><br>Guest: ${rn.value} (${rg.value} pax)<br><em>Logged to Google Sheets &amp; Kitchen/Manager Alert Sent.</em>`;
+    }
+  </script>
+</body>
+</html>

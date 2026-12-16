@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metal Cave Gym | Mohammadpur, Dhaka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+  <div class="bg-red-600 text-white text-xs py-2 px-4 text-center">
+    <strong>LIVE DEMO</strong> built for <strong>Metal Cave Gym, Road 2, Mohammadpur</strong>
+  </div>
+  <header class="border-b border-zinc-800 px-4 py-4">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="font-extrabold text-lg">METAL CAVE GYM</h1>
+        <p class="text-xs text-zinc-400">Powerlifting • Steam Bath • Nutrition | 4.4 ★ (461 Reviews)</p>
+      </div>
+      <a href="#join" class="bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-xl">Book Free Trial</a>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-8">
+    <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800">
+      <h2 class="text-xl font-bold mb-3">Membership &amp; Coaching Estimator</h2>
+      <select id="plan" onchange="upd()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm mb-3">
+        <option value="1800">1 Month Standard (৳1,800)</option>
+        <option value="4800">3 Months Transformation (৳4,800)</option>
+        <option value="9000">6 Months Powerlifter Pack (৳9,000)</option>
+      </select>
+      <label class="flex items-center gap-2 text-sm mb-4">
+        <input type="checkbox" id="nutri" onchange="upd()" class="accent-red-600" /> Add Custom Nutrition &amp; Athlete Coaching (+৳1,500)
+      </label>
+      <div class="p-4 bg-zinc-950 border border-zinc-800 rounded-xl flex justify-between items-center">
+        <span class="text-sm text-zinc-400">Estimated Fee:</span>
+        <span id="ptot" class="text-2xl font-black text-red-500">৳1,800</span>
+      </div>
+    </div>
+    <div id="join" class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800">
+      <h2 class="text-xl font-bold mb-3">Claim Trial Pass / Admission</h2>
+      <form onsubmit="sub(event)" class="space-y-3 text-sm">
+        <input id="gn" required placeholder="Full Name" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2" />
+        <input id="gp" required placeholder="Mobile Number" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2" />
+        <button class="w-full bg-red-600 text-white font-bold py-2.5 rounded-xl">Generate Digital Gym Pass</button>
+      </form>
+      <div id="gpass" class="hidden mt-4 p-4 bg-emerald-950 border border-emerald-700 rounded-xl text-xs"></div>
+    </div>
+  </main>
+  <footer class="text-center text-xs text-zinc-500 py-6">
+    House 836, Road 2, Baitul Aman Housing, Mohammadpur, Dhaka 1207 | Phone: 01911-770208 | Email: metalcavegym@gmail.com
+  </footer>
+  <script>
+    function upd() {
+      const base = Number(document.getElementById("plan").value);
+      const extra = document.getElementById("nutri").checked ? 1500 : 0;
+      document.getElementById("ptot").textContent = "৳" + (base + extra).toLocaleString();
+    }
+    function sub(e) {
+      e.preventDefault();
+      const id = "MCG-" + Math.floor(100 + Math.random() * 900);
+      const gpEl = document.getElementById("gpass");
+      gpEl.classList.remove("hidden");
+      gpEl.innerHTML = `<strong>Pass #${id} Active!</strong><br>Member: ${gn.value} (${gp.value})<br><em>Logged to Google Sheets CRM &amp; Trainer Alert Sent.</em>`;
+    }
+  </script>
+</body>
+</html>

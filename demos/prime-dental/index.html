@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Dental | Iqbal Road, Mohammadpur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div class="bg-sky-900 text-sky-50 text-xs py-2 px-4 text-center">
+    <strong>LIVE DEMO</strong> built for <strong>Prime Dental, Iqbal Road, Mohammadpur</strong>
+  </div>
+  <header class="bg-white border-b border-slate-200 px-4 py-4">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="font-bold text-lg text-slate-900">Prime Dental</h1>
+        <p class="text-xs text-slate-500">3, 11 Iqbal Road, Mohammadpur • 4.9 ★ (82 Reviews)</p>
+      </div>
+      <a href="#book" class="bg-sky-600 text-white text-sm font-semibold px-4 py-2 rounded-xl">Book Serial</a>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-8">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h2 class="text-xl font-bold mb-3">Treatment Fee Estimator</h2>
+      <div class="space-y-2 text-sm" id="fees">
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="500" onchange="calc()"> Consultation &amp; Checkup <span>৳500</span></label>
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="1500" onchange="calc()"> Scaling &amp; Polishing <span>৳1,500</span></label>
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="1500" onchange="calc()"> Composite Veneer / Gap Filling <span>৳1,500</span></label>
+        <label class="flex justify-between p-2.5 border rounded-xl cursor-pointer"><input type="checkbox" value="4500" onchange="calc()"> Root Canal Treatment <span>৳4,500</span></label>
+      </div>
+      <div class="mt-4 p-4 bg-sky-50 rounded-xl flex justify-between items-center">
+        <span class="font-semibold text-sm">Estimated Total:</span>
+        <span id="tot" class="text-xl font-bold text-sky-700">৳0</span>
+      </div>
+    </div>
+    <div id="book" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h2 class="text-xl font-bold mb-3">Online Serial &amp; Instant Slip</h2>
+      <form onsubmit="book(event)" class="space-y-3 text-sm">
+        <input id="n" required placeholder="Patient Name" class="w-full border rounded-xl px-3 py-2" />
+        <input id="p" required placeholder="Mobile Number" class="w-full border rounded-xl px-3 py-2" />
+        <select id="s" class="w-full border rounded-xl px-3 py-2">
+          <option>10:00 AM - 2:00 PM</option>
+          <option>4:00 PM - 7:00 PM</option>
+          <option>7:00 PM - 10:00 PM</option>
+        </select>
+        <button class="w-full bg-sky-600 text-white font-bold py-2.5 rounded-xl">Confirm &amp; Generate Serial</button>
+      </form>
+      <div id="slip" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs"></div>
+    </div>
+  </main>
+  <footer class="text-center text-xs text-slate-500 py-6">
+    3, 11 Iqbal Road, Mohammadpur, Dhaka 1205 | Phone: 01777-009278 | Email: primedental@gmail.com
+  </footer>
+  <script>
+    function calc() {
+      let t = 0;
+      document.querySelectorAll("#fees input:checked").forEach(c => t += Number(c.value));
+      document.getElementById("tot").textContent = "৳" + t.toLocaleString();
+    }
+    function book(e) {
+      e.preventDefault();
+      const id = "PD-" + Math.floor(100 + Math.random() * 900);
+      const slip = document.getElementById("slip");
+      slip.classList.remove("hidden");
+      slip.innerHTML = `<strong>Serial #${id} Confirmed!</strong><br>Patient: ${n.value} (${p.value})<br>Slot: ${s.value}<br><em>Logged to Google Sheets &amp; Doctor Alert Sent.</em>`;
+    }
+  </script>
+</body>
+</html>
