@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coal & Coffee Uttara | Sector 9 — Menu & Table Booking</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#181412;color:#f5ebe4;line-height:1.5}
+header{background:#241d19;border-bottom:1px solid #3f332c;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.15rem;color:#d99a6c}header span{font-size:.82rem;color:#d6c7bc}
+.hero{max-width:760px;margin:28px auto 16px;padding:0 18px;text-align:center}
+.badge{display:inline-block;background:rgba(217,154,108,.18);color:#e6b48c;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:1.8rem;margin-bottom:8px}.hero p{color:#b8a69a;font-size:.96rem}
+.card{max-width:680px;margin:16px auto;background:#241d19;border-radius:14px;padding:22px;border:1px solid #3f332c}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px;color:#f2d8c2}
+input,select{width:100%;padding:11px 12px;border:1px solid #4d3f37;border-radius:8px;font-size:.95rem;background:#181412;color:#faf3ee}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.est{background:#2e2520;border-left:4px solid #d99a6c;padding:12px 14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#d99a6c;color:#1d1612;font-size:1rem;font-weight:700;cursor:pointer}
+.btn:hover{background:#c88758;color:#fff}
+.slip{display:none;margin-top:18px;border:2px dashed #d99a6c;border-radius:12px;padding:16px;background:#1c1613;text-align:center}
+.slip img{margin:10px auto;display:block;border-radius:8px;background:#fff;padding:6px}
+.wa{display:inline-block;margin-top:10px;background:#1fa855;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+.note{font-size:.82rem;color:#b8a69a;margin-top:8px}
+footer{text-align:center;font-size:.8rem;color:#8c7b70;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div><h1>Coal &amp; Coffee</h1><span>House 60, Sonargaon Janapath Rd, Sector 9 • 01720-440445</span></div><div>Live Demo</div></header>
+<div class="hero">
+  <span class="badge">Coffee &amp; Grill Booking Demo</span>
+  <h2>Reserve Your Table &amp; Estimate Order</h2>
+  <p>Move beyond Facebook-only inquiries. Let Sector 9 guests preview order totals, grab a QR table pass, and confirm directly over WhatsApp.</p>
+</div>
+<div class="card">
+  <div class="row">
+    <div><label for="pkg">Order Style</label>
+      <select id="pkg" onchange="calc()">
+        <option value="550|Specialty Coffee &amp; Dessert">Coffee &amp; Dessert (~550/guest)</option>
+        <option value="1100|Charcoal Grill &amp; Drinks">Charcoal Grill &amp; Drinks (~1,100/guest)</option>
+        <option value="1450|Weekend Platter Combo">Weekend Platter Combo (~1,450/guest)</option>
+      </select>
+    </div>
+    <div><label for="qty">Guests</label>
+      <select id="qty" onchange="calc()">
+        <option value="2" selected>2 Guests</option><option value="4">4 Guests</option><option value="6">6 Guests</option><option value="8">8 Guests</option>
+      </select>
+    </div>
+  </div>
+  <div class="est"><span>Estimated Order (BDT)</span><strong id="fee" style="color:#e6b48c">1,100 BDT</strong></div>
+  <div class="row">
+    <div><label for="nm">Full Name</label><input id="nm" placeholder="e.g. Nafis Ahmed"></div>
+    <div><label for="ph">Mobile Number</label><input id="ph" placeholder="01XXXXXXXXX"></div>
+  </div>
+  <div class="row">
+    <div><label for="dt">Date</label><input id="dt" type="date"></div>
+    <div><label for="tm">Slot</label><select id="tm"><option>4:00 PM - 6:00 PM</option><option>6:30 PM - 8:30 PM</option><option>9:00 PM - 11:00 PM</option></select></div>
+  </div>
+  <button class="btn" onclick="book()">Generate QR Table Pass</button>
+  <div class="slip" id="slip">
+    <h4 style="color:#e6b48c">Table Pass Ready</h4>
+    <p id="sinfo" style="font-size:.9rem;margin-top:6px"></p>
+    <img id="qr" width="150" height="150" alt="Table Pass QR">
+    <br><a id="walink" class="wa" target="_blank" rel="noopener">Confirm via WhatsApp (01720-440445)</a>
+    <p class="note">Backend ready: auto-logs table bookings into Google Sheets with instant kitchen/host alerts.</p>
+  </div>
+</div>
+<footer>Custom live demo prepared for Coal &amp; Coffee (Sector 9, Uttara) by Hojayfa Labs.</footer>
+<script>
+document.getElementById('dt').valueAsDate=new Date(Date.now()+86400000);
+function calc(){
+  var p=parseInt(document.getElementById('pkg').value.split('|')[0],10);
+  var q=parseInt(document.getElementById('qty').value,10);
+  document.getElementById('fee').textContent=(p*q).toLocaleString()+' BDT';
+}
+function book(){
+  var nm=document.getElementById('nm').value.trim()||'Guest';
+  var ph=document.getElementById('ph').value.trim()||'Not provided';
+  var dt=document.getElementById('dt').value;
+  var tm=document.getElementById('tm').value;
+  var q=document.getElementById('qty').value;
+  var p=document.getElementById('pkg').value.split('|')[1];
+  var id='CNC-'+Math.floor(1000+Math.random()*9000);
+  var msg='Assalamu Alaikum Coal & Coffee! Table Booking ('+id+')%0AName: '+encodeURIComponent(nm)+'%0APhone: '+encodeURIComponent(ph)+'%0AOrder: '+encodeURIComponent(p)+' ('+q+' guests)%0ADate: '+encodeURIComponent(dt)+'%0ASlot: '+encodeURIComponent(tm);
+  document.getElementById('sinfo').textContent=id+' | '+nm+' | '+q+' Guests | '+dt+' ('+tm+')';
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(id+' | '+nm+' | '+q+' guests | '+dt);
+  document.getElementById('walink').href='https://wa.me/8801720440445?text='+msg;
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Gym Dhaka | Membership Calculator & Trial Pass</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#0f1216;color:#f1f5f9;line-height:1.5}
+header{background:#181d24;border-bottom:1px solid #2b3340;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.15rem;color:#ff6b2b}header span{font-size:.82rem;color:#cbd5e1}
+.hero{max-width:760px;margin:28px auto 16px;padding:0 18px;text-align:center}
+.badge{display:inline-block;background:rgba(255,107,43,.15);color:#ff8f5c;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:1.85rem;margin-bottom:8px}.hero p{color:#94a3b8;font-size:.96rem}
+.card{max-width:680px;margin:16px auto;background:#181d24;border-radius:14px;padding:22px;border:1px solid #2b3340}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px;color:#e2e8f0}
+input,select{width:100%;padding:11px 12px;border:1px solid #334155;border-radius:8px;font-size:.95rem;background:#0f1216;color:#f8fafc}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.est{background:#222933;border-left:4px solid #ff6b2b;padding:12px 14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#ff6b2b;color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.btn:hover{background:#e85819}
+.slip{display:none;margin-top:18px;border:2px dashed #ff6b2b;border-radius:12px;padding:16px;background:#11151b;text-align:center}
+.slip img{margin:10px auto;display:block;border-radius:8px;background:#fff;padding:6px}
+.wa{display:inline-block;margin-top:10px;background:#1fa855;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+.note{font-size:.82rem;color:#94a3b8;margin-top:8px}
+footer{text-align:center;font-size:.8rem;color:#64748b;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div><h1>WORLD GYM</h1><span>Dhaka</span></div><div>Live Demo</div></header>
+<div class="hero">
+  <span class="badge">Complete Website &amp; Trial Pass Demo</span>
+  <h2>Calculate Membership &amp; Claim a Free Trial Pass</h2>
+  <p>A clean, mobile-first replacement for unfinished WordPress pages. Let new members check plans, get a QR trial pass, and confirm on WhatsApp instantly.</p>
+</div>
+<div class="card">
+  <div class="row">
+    <div><label for="dur">Membership Plan</label>
+      <select id="dur" onchange="calc()">
+        <option value="2500|1 Month Standard">1 Month Standard</option>
+        <option value="6500|3 Months Transformation">3 Months Transformation</option>
+        <option value="12000|6 Months Pro">6 Months Pro</option>
+        <option value="21000|12 Months Annual">12 Months Annual</option>
+      </select>
+    </div>
+    <div><label for="pt">Add-On Coaching</label>
+      <select id="pt" onchange="calc()">
+        <option value="0|Self Training">Self Training</option>
+        <option value="3000|Personal Trainer (12 Sessions)">Personal Trainer (+3,000 BDT)</option>
+      </select>
+    </div>
+  </div>
+  <div class="est"><span>Estimated Package (BDT)</span><strong id="fee" style="color:#ff8f5c">2,500 BDT</strong></div>
+  <div class="row">
+    <div><label for="nm">Full Name</label><input id="nm" placeholder="e.g. Sajid Ahmed"></div>
+    <div><label for="ph">Mobile Number</label><input id="ph" placeholder="01XXXXXXXXX"></div>
+  </div>
+  <div class="row">
+    <div><label for="dt">Trial Visit Date</label><input id="dt" type="date"></div>
+    <div><label for="sh">Preferred Shift</label><select id="sh"><option>Morning (6 AM - 11 AM)</option><option>Afternoon (2 PM - 5 PM)</option><option>Evening (6 PM - 10 PM)</option></select></div>
+  </div>
+  <button class="btn" onclick="book()">Claim QR Trial Pass</button>
+  <div class="slip" id="slip">
+    <h4 style="color:#ff8f5c">Digital Trial Pass Ready</h4>
+    <p id="sinfo" style="font-size:.9rem;margin-top:6px;color:#e2e8f0"></p>
+    <img id="qr" width="150" height="150" alt="Trial Pass QR">
+    <br><a id="walink" class="wa" target="_blank" rel="noopener">Confirm Trial on WhatsApp</a>
+    <p class="note">Backend ready: auto-saves every lead into Google Sheets with instant owner notifications.</p>
+  </div>
+</div>
+<footer>Custom live demo prepared for World Gym (Dhaka) by Hojayfa Labs.</footer>
+<script>
+document.getElementById('dt').valueAsDate=new Date(Date.now()+86400000);
+function calc(){
+  var d=parseInt(document.getElementById('dur').value.split('|')[0],10);
+  var p=parseInt(document.getElementById('pt').value.split('|')[0],10);
+  document.getElementById('fee').textContent=(d+p).toLocaleString()+' BDT';
+}
+function book(){
+  var nm=document.getElementById('nm').value.trim()||'Guest';
+  var ph=document.getElementById('ph').value.trim()||'Not provided';
+  var dt=document.getElementById('dt').value;
+  var sh=document.getElementById('sh').value;
+  var plan=document.getElementById('dur').value.split('|')[1];
+  var id='WG-'+Math.floor(1000+Math.random()*9000);
+  var msg='Assalamu Alaikum World Gym! Free Trial Request ('+id+')%0AName: '+encodeURIComponent(nm)+'%0APhone: '+encodeURIComponent(ph)+'%0APlan Interest: '+encodeURIComponent(plan)+'%0ADate: '+encodeURIComponent(dt)+'%0AShift: '+encodeURIComponent(sh);
+  document.getElementById('sinfo').textContent=id+' | '+nm+' | '+plan+' | '+dt+' ('+sh+')';
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(id+' | '+nm+' | '+plan+' | '+dt);
+  document.getElementById('walink').href='https://wa.me/?text='+msg;
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

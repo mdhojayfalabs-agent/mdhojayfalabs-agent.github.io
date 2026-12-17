@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aat Art Cafe | Sector 7, Uttara — Table & Workshop Booking</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#fbf7f2;color:#2c221b;line-height:1.5}
+header{background:#7c4d32;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.15rem}header span{font-size:.82rem;opacity:.92}
+.hero{max-width:760px;margin:28px auto 16px;padding:0 18px;text-align:center}
+.badge{display:inline-block;background:#f3e3d5;color:#7c4d32;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:1.8rem;color:#4f2e1b;margin-bottom:8px}.hero p{color:#5e493b;font-size:.96rem}
+.card{max-width:680px;margin:16px auto;background:#fff;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(124,77,50,.08);border:1px solid #eadcd0}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid #dac6b6;border-radius:8px;font-size:.95rem;background:#fffcf9}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.est{background:#f7efe7;border-left:4px solid #7c4d32;padding:12px 14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#7c4d32;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#633c26}
+.slip{display:none;margin-top:18px;border:2px dashed #7c4d32;border-radius:12px;padding:16px;background:#fcf8f4;text-align:center}
+.slip img{margin:10px auto;display:block;border-radius:8px;background:#fff;padding:6px;border:1px solid #eadcd0}
+.wa{display:inline-block;margin-top:10px;background:#1fa855;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+.note{font-size:.82rem;color:#6c5647;margin-top:8px}
+footer{text-align:center;font-size:.8rem;color:#7a6456;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div><h1>Aat Art Cafe</h1><span>House 10, Road 17, Sector 7, Uttara • 01991-819380</span></div><div>Live Demo</div></header>
+<div class="hero">
+  <span class="badge">Coffee, Art &amp; Workshop Bookings</span>
+  <h2>Reserve a Table or Art Seat Online</h2>
+  <p>A clean booking page beyond Facebook DMs. Let guests estimate group combos, generate a QR reservation slip, and confirm directly on WhatsApp.</p>
+</div>
+<div class="card">
+  <div class="row">
+    <div><label for="pkg">Experience Type</label>
+      <select id="pkg" onchange="calc()">
+        <option value="450|Cafe Table &amp; Coffee">Cafe Table &amp; Coffee (~450/guest)</option>
+        <option value="950|Canvas Painting + Coffee">Canvas Painting + Coffee (~950/guest)</option>
+        <option value="1200|Group Art Hangout Combo">Group Art Hangout Combo (~1,200/guest)</option>
+      </select>
+    </div>
+    <div><label for="qty">Number of Guests</label>
+      <select id="qty" onchange="calc()">
+        <option value="1">1 Guest</option><option value="2" selected>2 Guests</option><option value="4">4 Guests</option><option value="6">6 Guests</option>
+      </select>
+    </div>
+  </div>
+  <div class="est"><span>Estimated Spend (BDT)</span><strong id="fee">900 BDT</strong></div>
+  <div class="row">
+    <div><label for="nm">Your Name</label><input id="nm" placeholder="e.g. Tasnim Tabassum"></div>
+    <div><label for="ph">Mobile Number</label><input id="ph" placeholder="01XXXXXXXXX"></div>
+  </div>
+  <div class="row">
+    <div><label for="dt">Date</label><input id="dt" type="date"></div>
+    <div><label for="tm">Preferred Time</label><select id="tm"><option>3:00 PM - 5:00 PM</option><option>5:30 PM - 7:30 PM</option><option>8:00 PM - 10:00 PM</option></select></div>
+  </div>
+  <button class="btn" onclick="book()">Generate QR Reservation Slip</button>
+  <div class="slip" id="slip">
+    <h4 style="color:#7c4d32">Reservation Slip Ready</h4>
+    <p id="sinfo" style="font-size:.9rem;margin-top:6px"></p>
+    <img id="qr" width="150" height="150" alt="Reservation QR">
+    <br><a id="walink" class="wa" target="_blank" rel="noopener">Confirm via WhatsApp (01991-819380)</a>
+    <p class="note">Backend ready: auto-logs every table &amp; workshop booking into Google Sheets.</p>
+  </div>
+</div>
+<footer>Custom live demo prepared for Aat Art Cafe (Sector 7, Uttara) by Hojayfa Labs.</footer>
+<script>
+document.getElementById('dt').valueAsDate=new Date(Date.now()+86400000);
+function calc(){
+  var p=parseInt(document.getElementById('pkg').value.split('|')[0],10);
+  var q=parseInt(document.getElementById('qty').value,10);
+  document.getElementById('fee').textContent=(p*q).toLocaleString()+' BDT';
+}
+function book(){
+  var nm=document.getElementById('nm').value.trim()||'Guest';
+  var ph=document.getElementById('ph').value.trim()||'Not provided';
+  var dt=document.getElementById('dt').value;
+  var tm=document.getElementById('tm').value;
+  var q=document.getElementById('qty').value;
+  var p=document.getElementById('pkg').value.split('|')[1];
+  var id='AAT-'+Math.floor(1000+Math.random()*9000);
+  var msg='Assalamu Alaikum Aat Art Cafe! Reservation ('+id+')%0AName: '+encodeURIComponent(nm)+'%0APhone: '+encodeURIComponent(ph)+'%0AType: '+encodeURIComponent(p)+' ('+q+' guests)%0ADate: '+encodeURIComponent(dt)+'%0ATime: '+encodeURIComponent(tm);
+  document.getElementById('sinfo').textContent=id+' | '+nm+' | '+q+' Guests | '+dt+' ('+tm+')';
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(id+' | '+nm+' | '+q+' guests | '+dt);
+  document.getElementById('walink').href='https://wa.me/8801991819380?text='+msg;
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

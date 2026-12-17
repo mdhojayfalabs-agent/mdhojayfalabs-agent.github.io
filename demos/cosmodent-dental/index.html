@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmodent Dental Care | Zigatola, Dhanmondi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#f5f8fc;color:#142840;line-height:1.5}
+header{background:#1c4e80;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.15rem}header span{font-size:.82rem;opacity:.9}
+.hero{max-width:760px;margin:28px auto 16px;padding:0 18px;text-align:center}
+.badge{display:inline-block;background:#dceafb;color:#1c4e80;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:1.78rem;color:#0f3356;margin-bottom:8px}.hero p{color:#415a77;font-size:.96rem}
+.card{max-width:680px;margin:16px auto;background:#fff;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(28,78,128,.08);border:1px solid #d9e5f2}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid #bfd2e6;border-radius:8px;font-size:.95rem;background:#fbfdff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.est{background:#eef4fb;border-left:4px solid #1c4e80;padding:12px 14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#1c4e80;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#153c63}
+.slip{display:none;margin-top:18px;border:2px dashed #1c4e80;border-radius:12px;padding:16px;background:#f7fbff;text-align:center}
+.slip img{margin:10px auto;display:block;border-radius:8px;background:#fff;padding:6px;border:1px solid #d9e5f2}
+.wa{display:inline-block;margin-top:10px;background:#1fa855;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+.note{font-size:.82rem;color:#516b87;margin-top:8px}
+footer{text-align:center;font-size:.8rem;color:#627890;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div><h1>Cosmodent Dental Care</h1><span>Zigatola, Dhanmondi • 01611-957515</span></div><div>Online Booking Demo</div></header>
+<div class="hero">
+  <span class="badge">Skip Phone-Only Queues</span>
+  <h2>Online Appointment &amp; Fee Estimator</h2>
+  <p>Patients in Zigatola &amp; Dhanmondi can estimate treatment costs, pick an evening or morning slot, get a QR serial slip, and message your WhatsApp directly.</p>
+</div>
+<div class="card">
+  <label for="svc">Select Treatment</label>
+  <select id="svc" onchange="calc()">
+    <option value="500-800|Dental Consultation">Dental Consultation</option>
+    <option value="1500-2500|Scaling &amp; Polishing">Scaling &amp; Polishing</option>
+    <option value="1200-3000|Cosmetic Tooth Filling">Cosmetic Tooth Filling</option>
+    <option value="5000-8000|Root Canal Treatment">Root Canal Treatment</option>
+    <option value="8000-18000|Teeth Whitening / Smile Care">Teeth Whitening / Smile Care</option>
+  </select>
+  <div class="est"><span>Indicative Fee</span><strong id="fee">500-800 BDT</strong></div>
+  <div class="row">
+    <div><label for="nm">Patient Name</label><input id="nm" placeholder="e.g. Nadia Rahman"></div>
+    <div><label for="ph">Phone Number</label><input id="ph" placeholder="01XXXXXXXXX"></div>
+  </div>
+  <div class="row">
+    <div><label for="dt">Date</label><input id="dt" type="date"></div>
+    <div><label for="tm">Slot</label><select id="tm"><option>10:00 AM - 1:00 PM</option><option>4:30 PM - 7:00 PM</option><option>7:00 PM - 9:30 PM</option></select></div>
+  </div>
+  <button class="btn" onclick="book()">Generate QR Appointment Slip</button>
+  <div class="slip" id="slip">
+    <h4 style="color:#1c4e80">Appointment Slip Ready</h4>
+    <p id="sinfo" style="font-size:.9rem;margin-top:6px"></p>
+    <img id="qr" width="150" height="150" alt="Appointment QR">
+    <br><a id="walink" class="wa" target="_blank" rel="noopener">Send via WhatsApp (01611-957515)</a>
+    <p class="note">Backend option: auto-log every patient booking into Google Sheets with instant reception alerts.</p>
+  </div>
+</div>
+<footer>Custom live demo prepared for Cosmodent Dental Care (Zigatola, Dhanmondi) by Hojayfa Labs.</footer>
+<script>
+document.getElementById('dt').valueAsDate=new Date(Date.now()+86400000);
+function calc(){document.getElementById('fee').textContent=document.getElementById('svc').value.split('|')[0]+' BDT';}
+function book(){
+  var nm=document.getElementById('nm').value.trim()||'Patient';
+  var ph=document.getElementById('ph').value.trim()||'Not provided';
+  var dt=document.getElementById('dt').value;
+  var tm=document.getElementById('tm').value;
+  var s=document.getElementById('svc').value.split('|');
+  var id='CDC-'+Math.floor(1000+Math.random()*9000);
+  var msg='Assalamu Alaikum Cosmodent Dental Care! Appointment Request ('+id+')%0AName: '+encodeURIComponent(nm)+'%0APhone: '+encodeURIComponent(ph)+'%0ATreatment: '+encodeURIComponent(s[1])+'%0ADate: '+encodeURIComponent(dt)+'%0ASlot: '+encodeURIComponent(tm);
+  document.getElementById('sinfo').textContent=id+' | '+nm+' | '+s[1]+' | '+dt+' ('+tm+')';
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(id+' | '+nm+' | '+s[1]+' | '+dt);
+  document.getElementById('walink').href='https://wa.me/8801611957515?text='+msg;
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

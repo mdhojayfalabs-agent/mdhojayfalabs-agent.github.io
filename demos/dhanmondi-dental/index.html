@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhanmondi Dental Center | Concord Arcadia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#f4f7f6;color:#1b2e2c;line-height:1.5}
+header{background:#125b50;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.15rem}header span{font-size:.82rem;opacity:.9}
+.hero{max-width:760px;margin:28px auto 16px;padding:0 18px;text-align:center}
+.badge{display:inline-block;background:#d6efe9;color:#125b50;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:1.78rem;color:#0b3f37;margin-bottom:8px}.hero p{color:#3f5b57;font-size:.96rem}
+.card{max-width:680px;margin:16px auto;background:#fff;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(18,91,80,.08);border:1px solid #d5e6e2}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid #b8d3cd;border-radius:8px;font-size:.95rem;background:#fbfefe}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.est{background:#ebf6f3;border-left:4px solid #125b50;padding:12px 14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#125b50;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#0e473e}
+.slip{display:none;margin-top:18px;border:2px dashed #125b50;border-radius:12px;padding:16px;background:#f4fbf9;text-align:center}
+.slip img{margin:10px auto;display:block;border-radius:8px;background:#fff;padding:6px;border:1px solid #d5e6e2}
+.wa{display:inline-block;margin-top:10px;background:#1fa855;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+.note{font-size:.82rem;color:#52706c;margin-top:8px}
+footer{text-align:center;font-size:.8rem;color:#607875;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div><h1>Dhanmondi Dental Center</h1><span>Concord Arcadia, Dhanmondi • 01770-008811</span></div><div>Live Serial Demo</div></header>
+<div class="hero">
+  <span class="badge">Serving Since 1977 — Now Online</span>
+  <h2>Instant Serial &amp; WhatsApp Booking</h2>
+  <p>Replace manual phone calls with a fast online appointment desk, QR serial slip, and optional Google Sheets tracking for Concord Arcadia reception.</p>
+</div>
+<div class="card">
+  <label for="svc">Select Service</label>
+  <select id="svc" onchange="calc()">
+    <option value="500-1000|Specialist Consultation">Specialist Consultation</option>
+    <option value="1500-2500|Scaling &amp; Polishing">Scaling &amp; Polishing</option>
+    <option value="1200-2500|Dental Filling">Dental Filling</option>
+    <option value="5000-8500|Root Canal Treatment">Root Canal Treatment</option>
+    <option value="25000-45000|Implant / Orthodontics Consult">Implant / Orthodontics Consult</option>
+  </select>
+  <div class="est"><span>Estimated Fee Range</span><strong id="fee">500-1000 BDT</strong></div>
+  <div class="row">
+    <div><label for="nm">Patient Name</label><input id="nm" placeholder="e.g. Kamal Hossain"></div>
+    <div><label for="ph">Mobile Number</label><input id="ph" placeholder="01XXXXXXXXX"></div>
+  </div>
+  <div class="row">
+    <div><label for="dt">Preferred Date</label><input id="dt" type="date"></div>
+    <div><label for="tm">Preferred Time</label><select id="tm"><option>10:30 AM - 1:00 PM</option><option>4:00 PM - 6:30 PM</option><option>6:30 PM - 9:00 PM</option></select></div>
+  </div>
+  <button class="btn" onclick="book()">Get QR Serial Slip</button>
+  <div class="slip" id="slip">
+    <h4 style="color:#125b50">Serial Slip Generated</h4>
+    <p id="sinfo" style="font-size:.9rem;margin-top:6px"></p>
+    <img id="qr" width="150" height="150" alt="Serial QR Code">
+    <br><a id="walink" class="wa" target="_blank" rel="noopener">Confirm via WhatsApp (01770-008811)</a>
+    <p class="note">Backend ready: auto-logs every appointment into Google Sheets with instant alerts.</p>
+  </div>
+</div>
+<footer>Custom live demo prepared for Dhanmondi Dental Center by Hojayfa Labs.</footer>
+<script>
+document.getElementById('dt').valueAsDate=new Date(Date.now()+86400000);
+function calc(){document.getElementById('fee').textContent=document.getElementById('svc').value.split('|')[0]+' BDT';}
+function book(){
+  var nm=document.getElementById('nm').value.trim()||'Patient';
+  var ph=document.getElementById('ph').value.trim()||'Not provided';
+  var dt=document.getElementById('dt').value;
+  var tm=document.getElementById('tm').value;
+  var s=document.getElementById('svc').value.split('|');
+  var id='DDC-'+Math.floor(1000+Math.random()*9000);
+  var msg='Assalamu Alaikum Dhanmondi Dental Center! Serial Request ('+id+')%0AName: '+encodeURIComponent(nm)+'%0APhone: '+encodeURIComponent(ph)+'%0AService: '+encodeURIComponent(s[1])+'%0ADate: '+encodeURIComponent(dt)+'%0ATime: '+encodeURIComponent(tm);
+  document.getElementById('sinfo').textContent=id+' | '+nm+' | '+s[1]+' | '+dt+' ('+tm+')';
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(id+' | '+nm+' | '+s[1]+' | '+dt);
+  document.getElementById('walink').href='https://wa.me/8801770008811?text='+msg;
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

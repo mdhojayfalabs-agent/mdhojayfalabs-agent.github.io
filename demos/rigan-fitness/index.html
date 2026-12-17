@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigan Fitness Studio | Uttara — Trial & Recovery Booking</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#0c1415;color:#eef7f6;line-height:1.5}
+header{background:#122022;border-bottom:1px solid #223b3e;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.15rem;color:#2dd4bf}header span{font-size:.82rem;color:#cbd5e1}
+.hero{max-width:760px;margin:28px auto 16px;padding:0 18px;text-align:center}
+.badge{display:inline-block;background:rgba(45,212,191,.15);color:#5eead4;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:1.82rem;margin-bottom:8px}.hero p{color:#94a3b8;font-size:.96rem}
+.card{max-width:680px;margin:16px auto;background:#122022;border-radius:14px;padding:22px;border:1px solid #223b3e}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px;color:#d1fae5}
+input,select{width:100%;padding:11px 12px;border:1px solid #2d4c50;border-radius:8px;font-size:.95rem;background:#0c1415;color:#f8fafc}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.est{background:#172b2e;border-left:4px solid #2dd4bf;padding:12px 14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#14b8a6;color:#062320;font-size:1rem;font-weight:700;cursor:pointer}
+.btn:hover{background:#0d9488;color:#fff}
+.slip{display:none;margin-top:18px;border:2px dashed #2dd4bf;border-radius:12px;padding:16px;background:#0d1a1c;text-align:center}
+.slip img{margin:10px auto;display:block;border-radius:8px;background:#fff;padding:6px}
+.wa{display:inline-block;margin-top:10px;background:#1fa855;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+.note{font-size:.82rem;color:#94a3b8;margin-top:8px}
+footer{text-align:center;font-size:.8rem;color:#64748b;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div><h1>Rigan Fitness Studio</h1><span>Uttara, Dhaka • 01709-919522</span></div><div>Booking Demo</div></header>
+<div class="hero">
+  <span class="badge">Automated Membership &amp; Trial Booking</span>
+  <h2>Book Your Trial or Recovery Session</h2>
+  <p>Convert Uttara visitors straight into booked trials with instant QR passes and pre-filled WhatsApp confirmation synced to Google Sheets.</p>
+</div>
+<div class="card">
+  <label for="pkg">Select Session or Membership</label>
+  <select id="pkg" onchange="calc()">
+    <option value="0|Free Studio Trial Pass">Free Studio Trial Pass</option>
+    <option value="3000|Monthly Fitness Membership">Monthly Fitness Membership</option>
+    <option value="8000|3-Month Transformation Plan">3-Month Transformation Plan</option>
+    <option value="1500|Recovery &amp; Mobility Session">Recovery &amp; Mobility Session</option>
+  </select>
+  <div class="est"><span>Estimated Fee</span><strong id="fee" style="color:#5eead4">Free Trial</strong></div>
+  <div class="row">
+    <div><label for="nm">Full Name</label><input id="nm" placeholder="e.g. Tanvir Hasan"></div>
+    <div><label for="ph">Mobile Number</label><input id="ph" placeholder="01XXXXXXXXX"></div>
+  </div>
+  <div class="row">
+    <div><label for="dt">Preferred Date</label><input id="dt" type="date"></div>
+    <div><label for="tm">Preferred Time</label><select id="tm"><option>Morning (7 AM - 11 AM)</option><option>Afternoon (3 PM - 5 PM)</option><option>Evening (6 PM - 10 PM)</option></select></div>
+  </div>
+  <button class="btn" onclick="book()">Generate QR Trial Pass</button>
+  <div class="slip" id="slip">
+    <h4 style="color:#5eead4">QR Pass Ready</h4>
+    <p id="sinfo" style="font-size:.9rem;margin-top:6px"></p>
+    <img id="qr" width="150" height="150" alt="Trial Pass QR">
+    <br><a id="walink" class="wa" target="_blank" rel="noopener">Confirm via WhatsApp (01709-919522)</a>
+    <p class="note">Backend ready: auto-logs every trial booking into Google Sheets with instant front-desk alerts.</p>
+  </div>
+</div>
+<footer>Custom live demo prepared for Rigan Fitness Studio (Uttara) by Hojayfa Labs.</footer>
+<script>
+document.getElementById('dt').valueAsDate=new Date(Date.now()+86400000);
+function calc(){var p=document.getElementById('pkg').value.split('|')[0];document.getElementById('fee').textContent=p==='0'?'Free Trial':parseInt(p,10).toLocaleString()+' BDT';}
+function book(){
+  var nm=document.getElementById('nm').value.trim()||'Member';
+  var ph=document.getElementById('ph').value.trim()||'Not provided';
+  var dt=document.getElementById('dt').value;
+  var tm=document.getElementById('tm').value;
+  var p=document.getElementById('pkg').value.split('|')[1];
+  var id='RFS-'+Math.floor(1000+Math.random()*9000);
+  var msg='Assalamu Alaikum Rigan Fitness Studio! Booking Request ('+id+')%0AName: '+encodeURIComponent(nm)+'%0APhone: '+encodeURIComponent(ph)+'%0APackage: '+encodeURIComponent(p)+'%0ADate: '+encodeURIComponent(dt)+'%0ATime: '+encodeURIComponent(tm);
+  document.getElementById('sinfo').textContent=id+' | '+nm+' | '+p+' | '+dt+' ('+tm+')';
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(id+' | '+nm+' | '+p+' | '+dt);
+  document.getElementById('walink').href='https://wa.me/8801709919522?text='+msg;
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>
