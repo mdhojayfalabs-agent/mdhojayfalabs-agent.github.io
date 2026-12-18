@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flymax Fitness Studio | Kakrail — Trial Pass Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#0d131a;color:#f1f5f9;line-height:1.5}
+header{background:#16202a;border-bottom:1px solid #2b3c4d;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.15rem;color:#818cf8}header span{font-size:.82rem;color:#cbd5e1}
+.hero{max-width:760px;margin:28px auto 16px;padding:0 18px;text-align:center}
+.badge{display:inline-block;background:rgba(129,140,248,.16);color:#c7d2fe;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero h2{font-size:1.8rem;margin-bottom:8px}.hero p{color:#94a3b8;font-size:.96rem}
+.card{max-width:680px;margin:16px auto;background:#16202a;border-radius:14px;padding:22px;border:1px solid #2b3c4d}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px;color:#e0e7ff}
+input,select{width:100%;padding:11px 12px;border:1px solid #374c63;border-radius:8px;font-size:.95rem;background:#0d131a;color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.est{background:#1e2b38;border-left:4px solid #818cf8;padding:12px 14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#6366f1;color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.btn:hover{background:#4f46e5}
+.slip{display:none;margin-top:18px;border:2px dashed #818cf8;border-radius:12px;padding:16px;background:#10171f;text-align:center}
+.slip img{margin:10px auto;display:block;border-radius:8px;background:#fff;padding:6px}
+.wa{display:inline-block;margin-top:10px;background:#1fa855;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+.note{font-size:.82rem;color:#94a3b8;margin-top:8px}
+footer{text-align:center;font-size:.8rem;color:#64748b;padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div><h1>Flymax Fitness Studio</h1><span>21 Kakrail Road, Dhaka • 01612-036446</span></div><div>Live Demo</div></header>
+<div class="hero">
+  <span class="badge">Automated Membership &amp; Trial Pass</span>
+  <h2>Book Your Kakrail Trial Pass</h2>
+  <p>Convert local professionals into gym trials with instant QR passes, Google Sheets tracking, and WhatsApp confirmation.</p>
+</div>
+<div class="card">
+  <label for="pkg">Select Package</label>
+  <select id="pkg" onchange="calc()">
+    <option value="0|Free Trial Session">Free Trial Session</option>
+    <option value="2500|1 Month Studio Access">1 Month Studio Access</option>
+    <option value="6500|3 Months Plan">3 Months Plan</option>
+    <option value="12000|6 Months Plan">6 Months Plan</option>
+  </select>
+  <div class="est"><span>Estimated Fee</span><strong id="fee" style="color:#c7d2fe">Free Trial</strong></div>
+  <div class="row">
+    <div><label for="nm">Full Name</label><input id="nm" placeholder="e.g. Arifuzzaman"></div>
+    <div><label for="ph">Phone Number</label><input id="ph" placeholder="01XXXXXXXXX"></div>
+  </div>
+  <div class="row">
+    <div><label for="dt">Visit Date</label><input id="dt" type="date"></div>
+    <div><label for="sh">Shift</label><select id="sh"><option>Morning (7 AM - 11 AM)</option><option>Evening (6 PM - 10 PM)</option></select></div>
+  </div>
+  <button class="btn" onclick="book()">Generate QR Trial Pass</button>
+  <div class="slip" id="slip">
+    <h4 style="color:#c7d2fe">QR Pass Ready</h4>
+    <p id="sinfo" style="font-size:.9rem;margin-top:6px"></p>
+    <img id="qr" width="150" height="150" alt="Pass QR">
+    <br><a id="walink" class="wa" target="_blank" rel="noopener">Confirm via WhatsApp (01612-036446)</a>
+    <p class="note">$0 Backend Ready: Google Sheets logging + instant Telegram alerts.</p>
+  </div>
+</div>
+<footer>Custom live demo prepared for Flymax Fitness Studio (Kakrail) by Hojayfa Labs.</footer>
+<script>
+document.getElementById('dt').valueAsDate=new Date(Date.now()+86400000);
+function calc(){var p=document.getElementById('pkg').value.split('|')[0];document.getElementById('fee').textContent=p==='0'?'Free Trial':parseInt(p,10).toLocaleString()+' BDT';}
+function book(){
+  var nm=document.getElementById('nm').value.trim()||'Guest';
+  var ph=document.getElementById('ph').value.trim()||'Not provided';
+  var dt=document.getElementById('dt').value,sh=document.getElementById('sh').value;
+  var pl=document.getElementById('pkg').value.split('|')[1];
+  var id='FMX-'+Math.floor(1000+Math.random()*9000);
+  var msg='Assalamu Alaikum Flymax Fitness Studio! Trial Pass ('+id+')%0AName: '+encodeURIComponent(nm)+'%0APhone: '+encodeURIComponent(ph)+'%0APlan: '+encodeURIComponent(pl)+'%0ADate: '+encodeURIComponent(dt)+'%0AShift: '+encodeURIComponent(sh);
+  document.getElementById('sinfo').textContent=id+' | '+nm+' | '+pl+' | '+dt+' ('+sh+')';
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(id+' | '+nm+' | '+pl+' | '+dt);
+  document.getElementById('walink').href='https://wa.me/8801612036446?text='+msg;
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>
