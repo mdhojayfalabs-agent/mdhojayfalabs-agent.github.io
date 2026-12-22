@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>British Language Club & IELTS Test Centre | Rajshahi Demo</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --navy: #1e3a8a;
+    --gold: #d97706;
+    --border: #dbe3f0;
+    --soft: #eef2ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    color: #fff;
+    padding: 20px 18px 28px;
+  }
+  .topbar {
+    max-width: 760px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge {
+    background: rgba(217, 119, 6, 0.25);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: #fde68a;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .lang-btn {
+    background: #fff;
+    color: var(--navy);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hero { max-width: 760px; margin: 0 auto; }
+  .hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; }
+  .hero p { font-size: 14px; opacity: 0.92; }
+  .meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; opacity: 0.95; }
+  main { max-width: 760px; margin: -16px auto 0; padding: 0 14px; display: grid; gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(30, 58, 138, 0.06);
+  }
+  h2 { font-size: 17px; margin-bottom: 12px; }
+  .batches { display: grid; gap: 10px; }
+  .batch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .batch.active { border-color: var(--navy); background: var(--soft); }
+  .b-name { font-weight: 700; font-size: 14px; }
+  .b-desc { font-size: 12px; color: var(--muted); }
+  .b-fee { font-weight: 800; color: var(--navy); font-size: 14px; white-space: nowrap; margin-left: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .total-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--soft);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+  }
+  .btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn-wa { background: #16a34a; text-decoration: none; display: block; text-align: center; }
+  .btn-ics { background: var(--gold); color: #fff; }
+  .slip { display: none; text-align: center; border: 2px dashed var(--navy); background: #f8faff; }
+  .slip.show { display: block; }
+  .slip img { margin: 12px auto; width: 150px; height: 150px; border-radius: 10px; border: 1px solid var(--border); padding: 6px; background: #fff; }
+  .slip-code { font-family: monospace; font-size: 15px; font-weight: 800; color: var(--navy); }
+  .slip-note { font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <span class="badge" data-en="HTTPS Admission & Mock Demo" data-bn="আধুনিক ভর্তি ও মক টেস্ট ডেমো">HTTPS Admission & Mock Demo</span>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
+  </div>
+  <div class="hero">
+    <h1>British Language Club & IELTS Test Centre</h1>
+    <p data-en="Fast mobile-first registration for IELTS batches, mock tests, and QR admit slips." data-bn="IELTS ব্যাচ ভর্তি, মক টেস্ট বুকিং এবং তাৎক্ষণিক QR অ্যাডমিট স্লিপ।">Fast mobile-first registration for IELTS batches, mock tests, and QR admit slips.</p>
+    <div class="meta">
+      <span data-en="Padma Abashik, Vodra, Rajshahi" data-bn="পদ্মা আবাসিক, ভদ্রা, রাজশাহী">Padma Abashik, Vodra, Rajshahi</span>
+      <span>4.9★ Google (1,200+ reviews)</span>
+      <span>01775-810689</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2 data-en="1. Choose Program or Mock Test" data-bn="১. কোর্স বা মক টেস্ট নির্বাচন করুন">1. Choose Program or Mock Test</h2>
+    <div class="batches">
+      <div class="batch active" data-fee="800" data-en-name="Full IELTS Mock Test (L/R/W/S)" data-bn-name="পূর্ণাঙ্গ IELTS মক টেস্ট" onclick="selectBatch(this)">
+        <div>
+          <div class="b-name" data-en="Full IELTS Mock Test (L/R/W/S)" data-bn="পূর্ণাঙ্গ IELTS মক টেস্ট">Full IELTS Mock Test (L/R/W/S)</div>
+          <div class="b-desc" data-en="Real exam format with band feedback" data-bn="আসল পরীক্ষার পরিবেশে স্কোর ও ফিডব্যাক">Real exam format with band feedback</div>
+        </div>
+        <div class="b-fee">৳800</div>
+      </div>
+      <div class="batch" data-fee="12500" data-en-name="IELTS Regular Batch (2.5 Months)" data-bn-name="IELTS রেগুলার ব্যাচ (২.৫ মাস)" onclick="selectBatch(this)">
+        <div>
+          <div class="b-name" data-en="IELTS Regular Batch (2.5 Months)" data-bn="IELTS রেগুলার ব্যাচ (২.৫ মাস)">IELTS Regular Batch (2.5 Months)</div>
+          <div class="b-desc" data-en="All 4 modules + 6 mock tests included" data-bn="৪টি মডিউল + ৬টি মক টেস্টসহ">All 4 modules + 6 mock tests included</div>
+        </div>
+        <div class="b-fee">৳12,500</div>
+      </div>
+      <div class="batch" data-fee="6500" data-en-name="Spoken English & Phonetics" data-bn-name="স্পোকেন ইংলিশ ও ফোনেটিক্স" onclick="selectBatch(this)">
+        <div>
+          <div class="b-name" data-en="Spoken English & Phonetics" data-bn="স্পোকেন ইংলিশ ও ফোনেটিক্স">Spoken English & Phonetics</div>
+          <div class="b-desc" data-en="Fluency, pronunciation, and speaking club" data-bn="ফ্লুয়েন্সি ও স্পিকিং ক্লাব প্র্যাকটিস">Fluency, pronunciation, and speaking club</div>
+        </div>
+        <div class="b-fee">৳6,500</div>
+      </div>
+      <div class="batch" data-fee="0" data-en-name="Free IELTS Level Assessment" data-bn-name="ফ্রি লেভেল অ্যাসেসমেন্ট ও কাউন্সেলিং" onclick="selectBatch(this)">
+        <div>
+          <div class="b-name" data-en="Free IELTS Level Assessment" data-bn="ফ্রি লেভেল অ্যাসেসমেন্ট ও কাউন্সেলিং">Free IELTS Level Assessment</div>
+          <div class="b-desc" data-en="15-min diagnostic with senior trainer" data-bn="সিনিয়র ট্রেইনারের সাথে ১৫ মিনিট গাইডলাইন">15-min diagnostic with senior trainer</div>
+        </div>
+        <div class="b-fee" data-en="Free" data-bn="ফ্রি">Free</div>
+      </div>
+    </div>
+    <div class="total-bar">
+      <span data-en="Estimated Fee" data-bn="আনুমানিক ফি">Estimated Fee</span>
+      <span id="totalFee">৳800</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="2. Reserve Your Seat" data-bn="২. আপনার সিট বুক করুন">2. Reserve Your Seat</h2>
+    <div class="grid2">
+      <div>
+        <label data-en="Student Name" data-bn="শিক্ষার্থীর নাম">Student Name</label>
+        <input id="sName" type="text" placeholder="e.g. Rafiqul Islam" />
+      </div>
+      <div>
+        <label data-en="Mobile Number" data-bn="মোবাইল নম্বর">Mobile Number</label>
+        <input id="sPhone" type="tel" placeholder="017XX-XXXXXX" />
+      </div>
+      <div>
+        <label data-en="Preferred Date" data-bn="তারিখ">Preferred Date</label>
+        <input id="sDate" type="date" />
+      </div>
+      <div>
+        <label data-en="Session Time" data-bn="ব্যাচের সময়">Session Time</label>
+        <select id="sTime">
+          <option value="10:00">10:00 AM</option>
+          <option value="14:30">2:30 PM</option>
+          <option value="16:30">4:30 PM</option>
+          <option value="18:30">6:30 PM</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="generateAdmit()" data-en="Generate QR Seat Slip" data-bn="QR সিট স্লিপ তৈরি করুন">Generate QR Seat Slip</button>
+  </section>
+
+  <section class="card slip" id="slipCard">
+    <h2 data-en="QR Admit / Registration Slip" data-bn="QR অ্যাডমিট ও রেজিস্ট্রেশন স্লিপ">QR Admit / Registration Slip</h2>
+    <div class="slip-code" id="slipCode">BLC-3021</div>
+    <img id="qrImg" alt="Registration QR" />
+    <p class="slip-note" id="slipSummary"></p>
+    <p class="slip-note" data-en="Confirm your seat on WhatsApp and save the exam/session reminder to your calendar." data-bn="হোয়াটসঅ্যাপে সিট কনফার্ম করুন এবং পরীক্ষার তারিখ ক্যালেন্ডারে সেভ করে রাখুন।">Confirm your seat on WhatsApp and save the exam/session reminder to your calendar.</p>
+    <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" data-en="Confirm on WhatsApp (01775-810689)" data-bn="হোয়াটসঅ্যাপে কনফার্ম করুন (01775-810689)">Confirm on WhatsApp (01775-810689)</a>
+    <button class="btn btn-ics" onclick="downloadICS()" data-en="Add Session to Calendar (.ics)" data-bn="ক্যালেন্ডারে সেভ করুন (.ics)">Add Session to Calendar (.ics)</button>
+  </section>
+
+  <p class="footer-note" data-en="Modern HTTPS demo prepared for British Language Club & IELTS Test Centre, Rajshahi. Fees are illustrative." data-bn="British Language Club & IELTS Test Centre-এর জন্য তৈরি নমুনা ডেমো। প্রদর্শিত ফি আনুমানিক।">Modern HTTPS demo prepared for British Language Club & IELTS Test Centre, Rajshahi. Fees are illustrative.</p>
+</main>
+
+<script>
+  let lang = 'en';
+  let selectedFee = 800;
+  let selectedEn = 'Full IELTS Mock Test (L/R/W/S)';
+  let selectedBn = 'পূর্ণাঙ্গ IELTS মক টেস্ট';
+  let lastReg = null;
+
+  const tmr = new Date();
+  tmr.setDate(tmr.getDate() + 1);
+  document.getElementById('sDate').value = tmr.toISOString().split('T')[0];
+
+  function toggleLang() {
+    lang = lang === 'en' ? 'bn' : 'en';
+    document.getElementById('langToggle').textContent = lang === 'en' ? 'বাংলা' : 'EN';
+    document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.getAttribute('data-' + lang));
+    if (lastReg) renderSummary();
+  }
+
+  function selectBatch(el) {
+    document.querySelectorAll('.batch').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedFee = parseInt(el.dataset.fee, 10);
+    selectedEn = el.dataset.enName;
+    selectedBn = el.dataset.bnName;
+    document.getElementById('totalFee').textContent = selectedFee === 0 ? (lang === 'en' ? 'Free' : 'ফ্রি') : '৳' + selectedFee.toLocaleString();
+  }
+
+  function generateAdmit() {
+    const name = document.getElementById('sName').value.trim() || (lang === 'en' ? 'Prospective Student' : 'আগ্রহী শিক্ষার্থী');
+    const phone = document.getElementById('sPhone').value.trim() || 'Not provided';
+    const date = document.getElementById('sDate').value;
+    const time = document.getElementById('sTime').value;
+    const code = 'BLC-' + Math.floor(1000 + Math.random() * 9000);
+    lastReg = { code, name, phone, date, time, fee: selectedFee, en: selectedEn, bn: selectedBn };
+
+    document.getElementById('slipCode').textContent = code;
+    const payload = encodeURIComponent(`${code} | ${name} | ${selectedEn} | ${date} ${time} | BDT ${selectedFee}`);
+    document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${payload}`;
+
+    const waText = encodeURIComponent(
+      `Assalamu Alaikum, I would like to reserve a seat at British Language Club Rajshahi.\nRef: ${code}\nName: ${name}\nPhone: ${phone}\nProgram: ${selectedEn}\nDate & Time: ${date} at ${time}`
+    );
+    document.getElementById('waLink').href = `https://wa.me/8801775810689?text=${waText}`;
+    renderSummary();
+    const card = document.getElementById('slipCard');
+    card.classList.add('show');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function renderSummary() {
+    const prog = lang === 'en' ? lastReg.en : lastReg.bn;
+    const feeTxt = lastReg.fee === 0 ? (lang === 'en' ? 'Free' : 'ফ্রি') : '৳' + lastReg.fee.toLocaleString();
+    document.getElementById('slipSummary').textContent = `${lastReg.name} | ${prog} | ${lastReg.date} (${lastReg.time}) | ${feeTxt}`;
+  }
+
+  function downloadICS() {
+    if (!lastReg) return;
+    const [y, m, d] = lastReg.date.split('-');
+    const [hh, mm] = lastReg.time.split(':');
+    const start = `${y}${m}${d}T${hh}${mm}00`;
+    const endHour = String((parseInt(hh, 10) + 2) % 24).padStart(2, '0');
+    const end = `${y}${m}${d}T${endHour}${mm}00`;
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//BLC IELTS Rajshahi//Demo//EN',
+      'BEGIN:VEVENT',
+      `UID:${lastReg.code}@blcrajshahi`,
+      `DTSTAMP:${start}`,
+      `DTSTART:${start}`,
+      `DTEND:${end}`,
+      `SUMMARY:${lastReg.en} (${lastReg.code})`,
+      'LOCATION:Padma Abashik, Vodra, Rajshahi',
+      `DESCRIPTION:Student: ${lastReg.name}. Phone: ${lastReg.phone}. Hotline: 01775-810689.`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${lastReg.code}-ielts-session.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

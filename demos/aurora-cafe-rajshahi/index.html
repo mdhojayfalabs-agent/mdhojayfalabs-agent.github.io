@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aurora Cafe And Restaurant | Table & Platter Demo</title>
+<style>
+  :root {
+    --bg: #fdf8f3;
+    --card: #ffffff;
+    --ink: #2b1d14;
+    --muted: #6e5544;
+    --accent: #b45309;
+    --accent-dark: #92400e;
+    --border: #ecdccf;
+    --soft: #fef3e7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #451a03, #92400e);
+    color: #fff;
+    padding: 20px 18px 28px;
+  }
+  .topbar {
+    max-width: 760px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .lang-btn {
+    background: #fff;
+    color: var(--accent-dark);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hero { max-width: 760px; margin: 0 auto; }
+  .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .hero p { font-size: 14px; opacity: 0.92; }
+  .meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+  main { max-width: 760px; margin: -16px auto 0; padding: 0 14px; display: grid; gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(146, 64, 14, 0.06);
+  }
+  h2 { font-size: 17px; margin-bottom: 12px; }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .m-name { font-weight: 700; font-size: 14px; }
+  .m-price { font-size: 12px; color: var(--muted); }
+  .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+  .q-btn {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--soft); color: var(--ink); font-weight: 800; cursor: pointer;
+  }
+  .q-val { min-width: 18px; text-align: center; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .total-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--soft);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+  }
+  .btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn-wa { background: #16a34a; text-decoration: none; display: block; text-align: center; }
+  .btn-ics { background: #2b1d14; }
+  .slip { display: none; text-align: center; border: 2px dashed var(--accent); background: #fffaf5; }
+  .slip.show { display: block; }
+  .slip img { margin: 12px auto; width: 150px; height: 150px; border-radius: 10px; border: 1px solid var(--border); padding: 6px; background: #fff; }
+  .slip-code { font-family: monospace; font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+  .slip-note { font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <span class="badge" data-en="Table & Pre-Order Demo" data-bn="টেবিল ও প্রি-অর্ডার ডেমো">Table & Pre-Order Demo</span>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
+  </div>
+  <div class="hero">
+    <h1>Aurora Cafe And Restaurant</h1>
+    <p data-en="Instant platter estimator, QR table reservation slip, and WhatsApp order confirmation." data-bn="প্ল্যাটার বিল হিসাব, QR টেবিল বুকিং স্লিপ এবং এক ক্লিকে হোয়াটসঅ্যাপ অর্ডার কনফার্মেশন।">Instant platter estimator, QR table reservation slip, and WhatsApp order confirmation.</p>
+    <div class="meta">
+      <span data-en="Rajshahi" data-bn="রাজশাহী">Rajshahi</span>
+      <span>4.2★ Google (11 reviews)</span>
+      <span>01712-118555</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2 data-en="1. Build Your Platter / Order" data-bn="১. খাবার নির্বাচন করুন">1. Build Your Platter / Order</h2>
+    <div id="menu">
+      <div class="menu-item">
+        <div>
+          <div class="m-name" data-en="Signature Chicken Platter" data-bn="সিগনেচার চিকেন প্ল্যাটার">Signature Chicken Platter</div>
+          <div class="m-price">৳360</div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="q-btn" onclick="chg(0,-1)">-</button>
+          <span class="q-val" id="q0">1</span>
+          <button class="q-btn" onclick="chg(0,1)">+</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="m-name" data-en="BBQ Beef Burger Combo" data-bn="BBQ বিফ বার্গার কম্বো">BBQ Beef Burger Combo</div>
+          <div class="m-price">৳320</div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="q-btn" onclick="chg(1,-1)">-</button>
+          <span class="q-val" id="q1">0</span>
+          <button class="q-btn" onclick="chg(1,1)">+</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="m-name" data-en="Creamy Alfredo Pasta" data-bn="ক্রিমি আলফ্রেডো পাস্তা">Creamy Alfredo Pasta</div>
+          <div class="m-price">৳290</div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="q-btn" onclick="chg(2,-1)">-</button>
+          <span class="q-val" id="q2">0</span>
+          <button class="q-btn" onclick="chg(2,1)">+</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="m-name" data-en="Iced Caramel Cold Coffee" data-bn="আইসড ক্যারামেল কোল্ড কফি">Iced Caramel Cold Coffee</div>
+          <div class="m-price">৳180</div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="q-btn" onclick="chg(3,-1)">-</button>
+          <span class="q-val" id="q3">1</span>
+          <button class="q-btn" onclick="chg(3,1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="total-bar">
+      <span data-en="Estimated Total" data-bn="মোট আনুমানিক বিল">Estimated Total</span>
+      <span id="orderTotal">৳540</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="2. Table / Pickup Details" data-bn="২. টেবিল ও সময়ের তথ্য">2. Table / Pickup Details</h2>
+    <div class="grid2">
+      <div>
+        <label data-en="Guest Name" data-bn="অতিথির নাম">Guest Name</label>
+        <input id="gName" type="text" placeholder="e.g. Nabila Rahman" />
+      </div>
+      <div>
+        <label data-en="Guests" data-bn="জন সংখ্যা">Guests</label>
+        <select id="gCount">
+          <option value="2">2</option>
+          <option value="4">4</option>
+          <option value="6">6</option>
+          <option value="8+">8+</option>
+        </select>
+      </div>
+      <div>
+        <label data-en="Date" data-bn="তারিখ">Date</label>
+        <input id="gDate" type="date" />
+      </div>
+      <div>
+        <label data-en="Arrival Time" data-bn="আগমনের সময়">Arrival Time</label>
+        <select id="gTime">
+          <option value="13:30">1:30 PM</option>
+          <option value="16:30">4:30 PM</option>
+          <option value="19:00">7:00 PM</option>
+          <option value="20:30">8:30 PM</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="generateOrder()" data-en="Generate QR Table Slip" data-bn="QR টেবিল স্লিপ তৈরি করুন">Generate QR Table Slip</button>
+  </section>
+
+  <section class="card slip" id="slipCard">
+    <h2 data-en="Your QR Table / Order Slip" data-bn="আপনার QR টেবিল ও অর্ডার স্লিপ">Your QR Table / Order Slip</h2>
+    <div class="slip-code" id="slipCode">AUR-5028</div>
+    <img id="qrImg" alt="Order QR" />
+    <p class="slip-note" id="slipSummary"></p>
+    <p class="slip-note" data-en="Confirm your table on WhatsApp or add a calendar reminder so your group arrives together." data-bn="হোয়াটসঅ্যাপে টেবিল কনফার্ম করুন বা ক্যালেন্ডারে রিমাইন্ডার সেভ করুন।">Confirm your table on WhatsApp or add a calendar reminder so your group arrives together.</p>
+    <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" data-en="Send Order on WhatsApp (01712-118555)" data-bn="হোয়াটসঅ্যাপে অর্ডার পাঠান (01712-118555)">Send Order on WhatsApp (01712-118555)</a>
+    <button class="btn btn-ics" onclick="downloadICS()" data-en="Add Table Booking to Calendar (.ics)" data-bn="ক্যালেন্ডারে সেভ করুন (.ics)">Add Table Booking to Calendar (.ics)</button>
+  </section>
+
+  <p class="footer-note" data-en="Sample HTTPS prototype prepared for Aurora Cafe And Restaurant, Rajshahi. Menu prices are illustrative." data-bn="Aurora Cafe And Restaurant-এর জন্য তৈরি নমুনা ডেমো। মেনু দাম আনুমানিক।">Sample HTTPS prototype prepared for Aurora Cafe And Restaurant, Rajshahi. Menu prices are illustrative.</p>
+</main>
+
+<script>
+  let lang = 'en';
+  const items = [
+    { en: 'Signature Chicken Platter', bn: 'সিগনেচার চিকেন প্ল্যাটার', price: 360, qty: 1 },
+    { en: 'BBQ Beef Burger Combo', bn: 'BBQ বিফ বার্গার কম্বো', price: 320, qty: 0 },
+    { en: 'Creamy Alfredo Pasta', bn: 'ক্রিমি আলফ্রেডো পাস্তা', price: 290, qty: 0 },
+    { en: 'Iced Caramel Cold Coffee', bn: 'আইসড ক্যারামেল কোল্ড কফি', price: 180, qty: 1 }
+  ];
+  let lastOrder = null;
+
+  const d0 = new Date();
+  d0.setDate(d0.getDate() + 1);
+  document.getElementById('gDate').value = d0.toISOString().split('T')[0];
+
+  function toggleLang() {
+    lang = lang === 'en' ? 'bn' : 'en';
+    document.getElementById('langToggle').textContent = lang === 'en' ? 'বাংলা' : 'EN';
+    document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.getAttribute('data-' + lang));
+    if (lastOrder) renderSummary();
+  }
+
+  function chg(idx, delta) {
+    items[idx].qty = Math.max(0, items[idx].qty + delta);
+    document.getElementById('q' + idx).textContent = items[idx].qty;
+    const sum = items.reduce((a, b) => a + b.qty * b.price, 0);
+    document.getElementById('orderTotal').textContent = '৳' + sum.toLocaleString();
+  }
+
+  function generateOrder() {
+    const name = document.getElementById('gName').value.trim() || (lang === 'en' ? 'Cafe Guest' : 'অতিথি');
+    const guests = document.getElementById('gCount').value;
+    const date = document.getElementById('gDate').value;
+    const time = document.getElementById('gTime').value;
+    const sum = items.reduce((a, b) => a + b.qty * b.price, 0);
+    const chosen = items.filter(i => i.qty > 0).map(i => `${i.en} x${i.qty}`).join(', ') || 'Table only';
+    const code = 'AUR-' + Math.floor(1000 + Math.random() * 9000);
+    lastOrder = { code, name, guests, date, time, sum, chosen };
+
+    document.getElementById('slipCode').textContent = code;
+    const qrPayload = encodeURIComponent(`${code} | ${name} | ${guests} guests | ${date} ${time} | BDT ${sum}`);
+    document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${qrPayload}`;
+
+    const waText = encodeURIComponent(
+      `Assalamu Alaikum, I would like to reserve a table / pre-order at Aurora Cafe And Restaurant.\nRef: ${code}\nName: ${name}\nGuests: ${guests}\nWhen: ${date} at ${time}\nItems: ${chosen}\nEst. Total: BDT ${sum}`
+    );
+    document.getElementById('waLink').href = `https://wa.me/8801712118555?text=${waText}`;
+    renderSummary();
+    const card = document.getElementById('slipCard');
+    card.classList.add('show');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function renderSummary() {
+    document.getElementById('slipSummary').textContent =
+      `${lastOrder.name} | ${lastOrder.guests} guests | ${lastOrder.date} (${lastOrder.time}) | ৳${lastOrder.sum.toLocaleString()}`;
+  }
+
+  function downloadICS() {
+    if (!lastOrder) return;
+    const [y, m, d] = lastOrder.date.split('-');
+    const [hh, mm] = lastOrder.time.split(':');
+    const start = `${y}${m}${d}T${hh}${mm}00`;
+    const endHour = String((parseInt(hh, 10) + 2) % 24).padStart(2, '0');
+    const end = `${y}${m}${d}T${endHour}${mm}00`;
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Aurora Cafe Rajshahi//Demo//EN',
+      'BEGIN:VEVENT',
+      `UID:${lastOrder.code}@auroracaferajshahi`,
+      `DTSTAMP:${start}`,
+      `DTSTART:${start}`,
+      `DTEND:${end}`,
+      `SUMMARY:Table at Aurora Cafe (${lastOrder.code})`,
+      'LOCATION:Aurora Cafe And Restaurant, Rajshahi',
+      `DESCRIPTION:Guest: ${lastOrder.name} (${lastOrder.guests} guests). Items: ${lastOrder.chosen}. Est. BDT ${lastOrder.sum}.`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${lastOrder.code}-aurora-table.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
