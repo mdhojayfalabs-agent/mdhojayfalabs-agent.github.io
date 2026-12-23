@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0e7490" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Dr. Zahid Dental" />
+<title>Dr. Zahid's Dental & Implant Centre | Automation Demo</title>
+<style>
+  :root {
+    --bg: #f2f9fb;
+    --card: #ffffff;
+    --ink: #0f2933;
+    --muted: #4b6a75;
+    --accent: #0e7490;
+    --accent-dark: #155e75;
+    --border: #cfe4ec;
+    --soft: #e0f2f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header { background: linear-gradient(135deg, #0e7490, #164e63); color: #fff; padding: 20px 18px 28px; }
+  .topbar { max-width: 760px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; }
+  .badge { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .lang-btn { background: #fff; color: var(--accent-dark); border: none; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .hero { max-width: 760px; margin: 0 auto; }
+  .hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; }
+  .hero p { font-size: 14px; opacity: 0.92; }
+  .meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+  main { max-width: 760px; margin: -16px auto 0; padding: 0 14px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 6px 20px rgba(14, 116, 144, 0.06); }
+  h2 { font-size: 17px; margin-bottom: 12px; }
+  .services { display: grid; gap: 10px; }
+  .svc { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.15s ease; }
+  .svc.active { border-color: var(--accent); background: var(--soft); }
+  .svc-name { font-weight: 700; font-size: 14px; }
+  .svc-desc { font-size: 12px; color: var(--muted); }
+  .svc-price { font-weight: 800; color: var(--accent-dark); font-size: 14px; white-space: nowrap; margin-left: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .total-bar { margin-top: 14px; padding: 12px 14px; background: var(--soft); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+  .btn { width: 100%; margin-top: 12px; padding: 13px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-wa { background: #16a34a; text-decoration: none; display: block; text-align: center; }
+  .btn-ics { background: #0f2933; }
+  .slip { display: none; text-align: center; border: 2px dashed var(--accent); background: #f6fcfe; }
+  .slip.show { display: block; }
+  .slip-qrs { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 14px 0; }
+  .qr-box { text-align: center; }
+  .qr-box img { width: 140px; height: 140px; border-radius: 10px; border: 1px solid var(--border); padding: 6px; background: #fff; }
+  .qr-cap { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .slip-code { font-family: monospace; font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+  .slip-note { font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <span class="badge" data-en="QR & Review Automation Add-On" data-bn="QR ও রিভিউ অটোমেশন ডেমো">QR & Review Automation Add-On</span>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
+  </div>
+  <div class="hero">
+    <h1>Dr. Zahid's Dental & Implant Centre</h1>
+    <p data-en="Instant QR patient slip, .ics calendar reminder, and post-visit Google Review QR add-on for your clinic." data-bn="ক্লিনিকের জন্য QR পেশেন্ট স্লিপ, ক্যালেন্ডার রিমাইন্ডার এবং ভিজিট-পরবর্তী Google রিভিউ QR অ্যাড-অন।">Instant QR patient slip, .ics calendar reminder, and post-visit Google Review QR add-on for your clinic.</p>
+    <div class="meta">
+      <span data-en="38 Ramghat, Kandirpar, Cumilla 3500" data-bn="৩৮ রামঘাট, কান্দিরপাড়, কুমিল্লা ৩৫০০">38 Ramghat, Kandirpar, Cumilla 3500</span>
+      <span>4.9★ Google (126 reviews)</span>
+      <span>01738-423564</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2 data-en="1. Select Dental Service" data-bn="১. চিকিৎসা নির্বাচন করুন">1. Select Dental Service</h2>
+    <div class="services">
+      <div class="svc active" data-price="500" data-en-name="Checkup & Consultation" data-bn-name="চেকআপ ও পরামর্শ" onclick="sel(this)">
+        <div>
+          <div class="svc-name" data-en="Checkup & Consultation" data-bn="চেকআপ ও পরামর্শ">Checkup & Consultation</div>
+          <div class="svc-desc" data-en="Oral diagnosis and treatment roadmap" data-bn="রোগ নির্ণয় ও চিকিৎসা পরামর্শ">Oral diagnosis and treatment roadmap</div>
+        </div>
+        <div class="svc-price">৳500</div>
+      </div>
+      <div class="svc" data-price="2000" data-en-name="Scaling & Polishing" data-bn-name="স্কেলিং ও পলিশিং" onclick="sel(this)">
+        <div>
+          <div class="svc-name" data-en="Scaling & Polishing" data-bn-name="স্কেলিং ও পলিশিং">Scaling & Polishing</div>
+          <div class="svc-desc" data-en="Ultrasonic cleaning & stain removal" data-bn="আল্ট্রাসনিক ক্লিনিং ও পলিশিং">Ultrasonic cleaning & stain removal</div>
+        </div>
+        <div class="svc-price">৳2,000</div>
+      </div>
+      <div class="svc" data-price="5000" data-en-name="Single-Visit Root Canal (Est.)" data-bn-name="রুট ক্যানেল (আনুমানিক)" onclick="sel(this)">
+        <div>
+          <div class="svc-name" data-en="Single-Visit Root Canal (Est.)" data-bn-name="রুট ক্যানেল (আনুমানিক)">Single-Visit Root Canal (Est.)</div>
+          <div class="svc-desc" data-en="Endomotor & RVG-assisted painless RCT" data-bn="আধুনিক যন্ত্রের সাহায্যে ব্যথামুক্ত RCT">Endomotor & RVG-assisted painless RCT</div>
+        </div>
+        <div class="svc-price">৳5,000</div>
+      </div>
+    </div>
+    <div class="total-bar">
+      <span data-en="Indicative Fee" data-bn="আনুমানিক ফি">Indicative Fee</span>
+      <span id="totalPrice">৳500</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="2. Book Serial Slip" data-bn="২. সিরিয়াল তথ্য দিন">2. Book Serial Slip</h2>
+    <div class="hp-field" aria-hidden="true">
+      <label for="website_url">Leave blank</label>
+      <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="grid2">
+      <div>
+        <label data-en="Patient Name" data-bn="রোগীর নাম">Patient Name</label>
+        <input id="pName" type="text" placeholder="e.g. Mahmudul Hasan" />
+      </div>
+      <div>
+        <label data-en="Mobile Number" data-bn="মোবাইল নম্বর">Mobile Number</label>
+        <input id="pPhone" type="tel" placeholder="017XX-XXXXXX" />
+      </div>
+      <div>
+        <label data-en="Preferred Date" data-bn="তারিখ">Preferred Date</label>
+        <input id="pDate" type="date" />
+      </div>
+      <div>
+        <label data-en="Preferred Time" data-bn="পছন্দের সময়">Preferred Time</label>
+        <select id="pTime">
+          <option value="10:30">10:30 AM</option>
+          <option value="16:00">4:00 PM</option>
+          <option value="18:30">6:30 PM</option>
+          <option value="20:00">8:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="book()" data-en="Generate QR Serial & Review Slip" data-bn="QR সিরিয়াল ও রিভিউ স্লিপ তৈরি করুন">Generate QR Serial & Review Slip</button>
+  </section>
+
+  <section class="card slip" id="slipCard">
+    <h2 data-en="Patient QR Pass & Review Card" data-bn="পেশেন্ট QR পাস ও রিভিউ কার্ড">Patient QR Pass & Review Card</h2>
+    <div class="slip-code" id="slipCode">ZD-4012</div>
+    <div class="slip-qrs">
+      <div class="qr-box">
+        <img id="qrBooking" alt="Serial QR" />
+        <div class="qr-cap" data-en="Reception Serial QR" data-bn="রিসেপশন সিরিয়াল QR">Reception Serial QR</div>
+      </div>
+      <div class="qr-box">
+        <img id="qrReview" alt="Google Review QR" />
+        <div class="qr-cap" data-en="Scan to review on Google" data-bn="Google রিভিউ দিতে স্ক্যান করুন">Scan to review on Google</div>
+      </div>
+    </div>
+    <p class="slip-note" id="slipSummary"></p>
+    <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" data-en="Confirm on WhatsApp (01738-423564)" data-bn="হোয়াটসঅ্যাপে কনফার্ম করুন (01738-423564)">Confirm on WhatsApp (01738-423564)</a>
+    <button class="btn btn-ics" onclick="downloadICS()" data-en="Add Visit to Calendar (.ics)" data-bn="ক্যালেন্ডারে সেভ করুন (.ics)">Add Visit to Calendar (.ics)</button>
+  </section>
+
+  <p class="footer-note" data-en="Automation add-on prototype for Dr. Zahid's Dental, Cumilla. Includes anti-spam honeypot & Google Review QR." data-bn="Dr. Zahid's Dental (কুমিল্লা)-এর জন্য তৈরি অটোমেশন অ্যাড-অন ডেমো।">Automation add-on prototype for Dr. Zahid's Dental, Cumilla. Includes anti-spam honeypot & Google Review QR.</p>
+</main>
+
+<script>
+  let lang = 'en', price = 500, svcEn = 'Checkup & Consultation', svcBn = 'চেকআপ ও পরামর্শ', booking = null;
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  document.getElementById('pDate').value = d.toISOString().split('T')[0];
+
+  function toggleLang() {
+    lang = lang === 'en' ? 'bn' : 'en';
+    document.getElementById('langToggle').textContent = lang === 'en' ? 'বাংলা' : 'EN';
+    document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.getAttribute('data-' + lang));
+    if (booking) renderText();
+  }
+  function sel(el) {
+    document.querySelectorAll('.svc').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    price = parseInt(el.dataset.price, 10);
+    svcEn = el.dataset.enName;
+    svcBn = el.dataset.bnName;
+    document.getElementById('totalPrice').textContent = '৳' + price.toLocaleString();
+  }
+  function book() {
+    if (document.getElementById('website_url').value.trim() !== '') return;
+    const name = document.getElementById('pName').value.trim() || (lang === 'en' ? 'Patient' : 'রোগী');
+    const phone = document.getElementById('pPhone').value.trim() || 'Not provided';
+    const date = document.getElementById('pDate').value;
+    const time = document.getElementById('pTime').value;
+    const code = 'ZD-' + Math.floor(1000 + Math.random() * 9000);
+    booking = { code, name, phone, date, time, price, svcEn, svcBn };
+    document.getElementById('slipCode').textContent = code;
+    document.getElementById('qrBooking').src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(`${code} | ${name} | ${svcEn} | ${date} ${time} | BDT ${price}`);
+    document.getElementById('qrReview').src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent('https://search.google.com/local/writereview?placeid=ChIJzapZdEB_VDcRj9WSs-_s5cc');
+    const waText = encodeURIComponent(`Assalamu Alaikum, I would like to confirm a dental slot at Dr. Zahid's Dental, Cumilla.\nRef: ${code}\nName: ${name}\nPhone: ${phone}\nService: ${svcEn} (Est. BDT ${price})\nSlot: ${date} at ${time}`);
+    document.getElementById('waLink').href = `https://wa.me/8801738423564?text=${waText}`;
+    renderText();
+    const c = document.getElementById('slipCard');
+    c.classList.add('show');
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function renderText() {
+    const s = lang === 'en' ? booking.svcEn : booking.svcBn;
+    document.getElementById('slipSummary').textContent = `${booking.name} | ${s} | ${booking.date} (${booking.time}) | ৳${booking.price.toLocaleString()}`;
+  }
+  function downloadICS() {
+    if (!booking) return;
+    const [y,m,day] = booking.date.split('-');
+    const [hh,mm] = booking.time.split(':');
+    const start = `${y}${m}${day}T${hh}${mm}00`;
+    const end = `${y}${m}${day}T${String((parseInt(hh,10)+1)%24).padStart(2,'0')}${mm}00`;
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dr Zahid Dental Cumilla//Demo//EN','BEGIN:VEVENT',`UID:${booking.code}@zahidsdental`,`DTSTAMP:${start}`,`DTSTART:${start}`,`DTEND:${end}`,`SUMMARY:${booking.svcEn} (${booking.code})`,'LOCATION:38 Ramghat, Kandirpar, Cumilla 3500',`DESCRIPTION:Patient: ${booking.name}. Hotline: 01738-423564.`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = `${booking.code}-dental.ics`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+</script>
+</body>
+</html>

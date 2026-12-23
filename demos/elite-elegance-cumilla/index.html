@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#9d174d" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Elite Elegance" />
+<title>Elite Elegance Beauty Salon | Cumilla Booking Demo</title>
+<style>
+  :root {
+    --bg: #fdf4f7;
+    --card: #ffffff;
+    --ink: #2c1020;
+    --muted: #6f475b;
+    --accent: #be185d;
+    --accent-dark: #9d174d;
+    --border: #f3d1df;
+    --soft: #fce7f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #831843, #be185d);
+    color: #fff;
+    padding: 20px 18px 28px;
+  }
+  .topbar { max-width: 760px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; }
+  .badge { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .lang-btn { background: #fff; color: var(--accent-dark); border: none; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .hero { max-width: 760px; margin: 0 auto; }
+  .hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; }
+  .hero p { font-size: 14px; opacity: 0.92; }
+  .meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+  main { max-width: 760px; margin: -16px auto 0; padding: 0 14px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 6px 20px rgba(157, 23, 77, 0.06); }
+  h2 { font-size: 17px; margin-bottom: 12px; }
+  .services { display: grid; gap: 10px; }
+  .svc { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.15s ease; }
+  .svc.active { border-color: var(--accent); background: var(--soft); }
+  .svc-name { font-weight: 700; font-size: 14px; }
+  .svc-desc { font-size: 12px; color: var(--muted); }
+  .svc-price { font-weight: 800; color: var(--accent-dark); font-size: 14px; white-space: nowrap; margin-left: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .total-bar { margin-top: 14px; padding: 12px 14px; background: var(--soft); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+  .btn { width: 100%; margin-top: 12px; padding: 13px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-wa { background: #16a34a; text-decoration: none; display: block; text-align: center; }
+  .btn-ics { background: #2c1020; }
+  .slip { display: none; text-align: center; border: 2px dashed var(--accent); background: #fff8fb; }
+  .slip.show { display: block; }
+  .slip-qrs { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 14px 0; }
+  .qr-box { text-align: center; }
+  .qr-box img { width: 140px; height: 140px; border-radius: 10px; border: 1px solid var(--border); padding: 6px; background: #fff; }
+  .qr-cap { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .slip-code { font-family: monospace; font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+  .slip-note { font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <span class="badge" data-en="Custom HTTPS Salon Demo" data-bn="লাইভ বিউটি স্যালন ডেমো">Custom HTTPS Salon Demo</span>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
+  </div>
+  <div class="hero">
+    <h1>Elite Elegance Beauty Salon</h1>
+    <p data-en="Fast mobile-first appointment booking with QR visit pass, Google Review QR, and calendar reminder." data-bn="মোবাইলে সহজ অ্যাপয়েন্টমেন্ট বুকিং, QR ভিজিট পাস, Google রিভিউ QR এবং ক্যালেন্ডার রিমাইন্ডার।">Fast mobile-first appointment booking with QR visit pass, Google Review QR, and calendar reminder.</p>
+    <div class="meta">
+      <span data-en="Nanuadigir Uttor Par, Cumilla 3500" data-bn="নানুয়াদিঘীর উত্তর পাড়, কুমিল্লা ৩৫০০">Nanuadigir Uttor Par, Cumilla 3500</span>
+      <span>4.8★ Google (269 reviews)</span>
+      <span>01893-620209</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2 data-en="1. Choose Beauty Package (Estimate)" data-bn="১. সার্ভিস বা প্যাকেজ বেছে নিন">1. Choose Beauty Package (Estimate)</h2>
+    <div class="services">
+      <div class="svc active" data-price="1500" data-en-name="Glow Facial & Cleanup" data-bn-name="গ্লো ফেসিয়াল ও ক্লিনআপ" onclick="sel(this)">
+        <div>
+          <div class="svc-name" data-en="Glow Facial & Cleanup" data-bn="গ্লো ফেসিয়াল ও ক্লিনআপ">Glow Facial & Cleanup</div>
+          <div class="svc-desc" data-en="Deep cleansing, gentle scrub & hydrating mask" data-bn="ডিপ ক্লিনজিং, স্ক্রাব ও হাইড্রেটিং মাস্ক">Deep cleansing, gentle scrub & hydrating mask</div>
+        </div>
+        <div class="svc-price">৳1,500</div>
+      </div>
+      <div class="svc" data-price="2500" data-en-name="Party Makeover & Styling" data-bn-name="পার্টি মেকওভার ও হেয়ার স্টাইলিং" onclick="sel(this)">
+        <div>
+          <div class="svc-name" data-en="Party Makeover & Styling" data-bn-name="পার্টি মেকওভার ও হেয়ার স্টাইলিং">Party Makeover & Styling</div>
+          <div class="svc-desc" data-en="Long-lasting HD party look + hair styling" data-bn="দীর্ঘস্থায়ী HD পার্টি লুক ও হেয়ার স্টাইল">Long-lasting HD party look + hair styling</div>
+        </div>
+        <div class="svc-price">৳2,500</div>
+      </div>
+      <div class="svc" data-price="4500" data-en-name="Hair Spa & Rebonding Consult" data-bn-name="হেয়ার স্পা ও রিবন্ডিং কনসাল্ট" onclick="sel(this)">
+        <div>
+          <div class="svc-name" data-en="Hair Spa & Rebonding Consult" data-bn-name="হেয়ার স্পা ও রিবন্ডিং কনসাল্ট">Hair Spa & Rebonding Consult</div>
+          <div class="svc-desc" data-en="Keratin nourishment & damage repair" data-bn="কেরাটিন ট্রিটমেন্ট ও হেয়ার রিপেয়ার">Keratin nourishment & damage repair</div>
+        </div>
+        <div class="svc-price">৳4,500</div>
+      </div>
+      <div class="svc" data-price="12000" data-en-name="Bridal Signature Package" data-bn-name="ব্রাইডাল সিগনেচার প্যাকেজ" onclick="sel(this)">
+        <div>
+          <div class="svc-name" data-en="Bridal Signature Package" data-bn-name="ব্রাইডাল সিগনেচার প্যাকেজ">Bridal Signature Package</div>
+          <div class="svc-desc" data-en="Full bridal makeup, draping & pre-bridal consult" data-bn="সম্পূর্ণ ব্রাইডাল মেকআপ ও প্রি-ব্রাইডাল পরামর্শ">Full bridal makeup, draping & pre-bridal consult</div>
+        </div>
+        <div class="svc-price">৳12,000</div>
+      </div>
+    </div>
+    <div class="total-bar">
+      <span data-en="Estimated Total" data-bn="আনুমানিক খরচ">Estimated Total</span>
+      <span id="totalPrice">৳1,500</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="2. Reserve Your Appointment" data-bn="২. অ্যাপয়েন্টমেন্টের তথ্য দিন">2. Reserve Your Appointment</h2>
+    <div class="hp-field" aria-hidden="true">
+      <label for="website_url">Leave blank</label>
+      <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="grid2">
+      <div>
+        <label data-en="Your Name" data-bn="আপনার নাম">Your Name</label>
+        <input id="cName" type="text" placeholder="e.g. Farhana Akter" />
+      </div>
+      <div>
+        <label data-en="Mobile Number" data-bn="মোবাইল নম্বর">Mobile Number</label>
+        <input id="cPhone" type="tel" placeholder="018XX-XXXXXX" />
+      </div>
+      <div>
+        <label data-en="Preferred Date" data-bn="তারিখ">Preferred Date</label>
+        <input id="cDate" type="date" />
+      </div>
+      <div>
+        <label data-en="Time Slot" data-bn="পছন্দের সময়">Time Slot</label>
+        <select id="cTime">
+          <option value="11:00">11:00 AM</option>
+          <option value="14:00">2:00 PM</option>
+          <option value="16:30">4:30 PM</option>
+          <option value="19:00">7:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="book()" data-en="Generate QR Booking Pass" data-bn="QR বুকিং পাস তৈরি করুন">Generate QR Booking Pass</button>
+  </section>
+
+  <section class="card slip" id="slipCard">
+    <h2 data-en="Your Booking & Review Slip" data-bn="আপনার বুকিং ও রিভিউ স্লিপ">Your Booking & Review Slip</h2>
+    <div class="slip-code" id="slipCode">ELG-2045</div>
+    <div class="slip-qrs">
+      <div class="qr-box">
+        <img id="qrBooking" alt="Booking QR" />
+        <div class="qr-cap" data-en="Show at desk (Booking QR)" data-bn="ডেস্কে দেখান (বুকিং QR)">Show at desk (Booking QR)</div>
+      </div>
+      <div class="qr-box">
+        <img id="qrReview" alt="Google Review QR" />
+        <div class="qr-cap" data-en="Scan to review on Google" data-bn="Google-এ রিভিউ দিতে স্ক্যান করুন">Scan to review on Google</div>
+      </div>
+    </div>
+    <p class="slip-note" id="slipSummary"></p>
+    <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" data-en="Confirm on WhatsApp (01893-620209)" data-bn="হোয়াটসঅ্যাপে কনফার্ম করুন (01893-620209)">Confirm on WhatsApp (01893-620209)</a>
+    <button class="btn btn-ics" onclick="downloadICS()" data-en="Add to Calendar (.ics)" data-bn="ক্যালেন্ডারে সেভ করুন (.ics)">Add to Calendar (.ics)</button>
+  </section>
+
+  <p class="footer-note" data-en="Sample HTTPS prototype for Elite Elegance Beauty Salon, Cumilla. Includes anti-spam honeypot & Google Review QR." data-bn="Elite Elegance Beauty Salon (কুমিল্লা)-এর জন্য তৈরি নমুনা ডেমো।">Sample HTTPS prototype for Elite Elegance Beauty Salon, Cumilla. Includes anti-spam honeypot & Google Review QR.</p>
+</main>
+
+<script>
+  let lang = 'en', price = 1500, svcEn = 'Glow Facial & Cleanup', svcBn = 'গ্লো ফেসিয়াল ও ক্লিনআপ', booking = null;
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  document.getElementById('cDate').value = d.toISOString().split('T')[0];
+
+  function toggleLang() {
+    lang = lang === 'en' ? 'bn' : 'en';
+    document.getElementById('langToggle').textContent = lang === 'en' ? 'বাংলা' : 'EN';
+    document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.getAttribute('data-' + lang));
+    if (booking) renderText();
+  }
+  function sel(el) {
+    document.querySelectorAll('.svc').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    price = parseInt(el.dataset.price, 10);
+    svcEn = el.dataset.enName;
+    svcBn = el.dataset.bnName;
+    document.getElementById('totalPrice').textContent = '৳' + price.toLocaleString();
+  }
+  function book() {
+    if (document.getElementById('website_url').value.trim() !== '') return;
+    const name = document.getElementById('cName').value.trim() || (lang === 'en' ? 'Guest' : 'অতিথি');
+    const phone = document.getElementById('cPhone').value.trim() || 'Not provided';
+    const date = document.getElementById('cDate').value;
+    const time = document.getElementById('cTime').value;
+    const code = 'ELG-' + Math.floor(1000 + Math.random() * 9000);
+    booking = { code, name, phone, date, time, price, svcEn, svcBn };
+    document.getElementById('slipCode').textContent = code;
+    document.getElementById('qrBooking').src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(`${code} | ${name} | ${svcEn} | ${date} ${time} | BDT ${price}`);
+    document.getElementById('qrReview').src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent('https://search.google.com/local/writereview?placeid=ChIJzXzSiwN_VDcRhKWNQ7_Sw1U');
+    const waText = encodeURIComponent(`Assalamu Alaikum, I would like to book an appointment at Elite Elegance Beauty Salon, Cumilla.\nRef: ${code}\nName: ${name}\nPhone: ${phone}\nService: ${svcEn} (Est. BDT ${price})\nSlot: ${date} at ${time}`);
+    document.getElementById('waLink').href = `https://wa.me/8801893620209?text=${waText}`;
+    renderText();
+    const c = document.getElementById('slipCard');
+    c.classList.add('show');
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function renderText() {
+    const s = lang === 'en' ? booking.svcEn : booking.svcBn;
+    document.getElementById('slipSummary').textContent = `${booking.name} | ${s} | ${booking.date} (${booking.time}) | ৳${booking.price.toLocaleString()}`;
+  }
+  function downloadICS() {
+    if (!booking) return;
+    const [y,m,day] = booking.date.split('-');
+    const [hh,mm] = booking.time.split(':');
+    const start = `${y}${m}${day}T${hh}${mm}00`;
+    const end = `${y}${m}${day}T${String((parseInt(hh,10)+1)%24).padStart(2,'0')}${mm}00`;
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Elite Elegance Cumilla//Demo//EN','BEGIN:VEVENT',`UID:${booking.code}@eliteelegance`,`DTSTAMP:${start}`,`DTSTART:${start}`,`DTEND:${end}`,`SUMMARY:${booking.svcEn} (${booking.code})`,'LOCATION:Nanuadigir Uttor Par, Cumilla 3500',`DESCRIPTION:Client: ${booking.name}. Hotline: 01893-620209.`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = `${booking.code}-salon.ics`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+</script>
+</body>
+</html>
