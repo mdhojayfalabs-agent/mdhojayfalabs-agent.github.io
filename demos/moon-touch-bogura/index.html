@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9d174d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Moon Touch Beauty &amp; Fashion Bogura | Bridal Booking Demo</title>
+  <style>
+    :root { --primary:#9d174d; --bg:#fdf2f8; --card:#fff; --text:#0f172a; --muted:#475569; --border:#fbcfe8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.5; padding:16px; }
+    .wrap { max-width:560px; margin:0 auto; }
+    header { background:var(--primary); color:#fff; padding:20px; border-radius:16px; margin-bottom:16px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .badge { font-size:12px; background:rgba(255,255,255,.18); padding:3px 10px; border-radius:99px; }
+    button.lang { background:#fff; color:var(--primary); border:0; border-radius:99px; padding:5px 12px; font-weight:600; cursor:pointer; }
+    h1 { font-size:22px; margin-bottom:4px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
+    label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; color:var(--muted); }
+    input, select { width:100%; padding:10px 12px; border:1px solid #e2e8f0; border-radius:10px; font-size:15px; }
+    .hp { position:absolute; left:-9999px; opacity:0; }
+    .btn { width:100%; background:var(--primary); color:#fff; border:0; border-radius:10px; padding:12px; font-size:15px; font-weight:600; margin-top:14px; cursor:pointer; }
+    .btn-sec { background:#0f766e; margin-top:8px; }
+    .slip { display:none; text-align:center; }
+    .qr-grid { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin:14px 0; }
+    .qr-box { border:1px solid var(--border); border-radius:12px; padding:10px; background:#fff; width:160px; }
+    .qr-box img { width:128px; height:128px; display:block; margin:0 auto 6px; }
+    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:16px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <span class="badge" data-en="Bridal &amp; Salon Upgrade Demo" data-bn="ব্রাইডাল ও সেলুন আপগ্রেড ডেমো">Bridal &amp; Salon Upgrade Demo</span>
+      <button class="lang" onclick="toggleLang()" id="langBtn">বাংলা</button>
+    </div>
+    <h1 data-en="Moon Touch Beauty &amp; Fashion" data-bn="মুন টাচ বিউটি অ্যান্ড ফ্যাশন">Moon Touch Beauty &amp; Fashion</h1>
+    <p style="font-size:13px;opacity:.9" data-en="BK Tower, Jaleswaritola, Bogura | Female Clients Only" data-bn="বিকে টাওয়ার, জলেশ্বরীতলা, বগুড়া | শুধুমাত্র মহিলাদের জন্য">BK Tower, Jaleswaritola, Bogura | Female Clients Only</p>
+  </header>
+
+  <div class="card">
+    <h2 style="font-size:17px;margin-bottom:6px" data-en="Book Bridal or Salon Slot" data-bn="ব্রাইডাল বা সেলুন স্লট বুক করুন">Book Bridal or Salon Slot</h2>
+    <form onsubmit="return makeSlip(event)">
+      <div class="hp"><input name="website" tabindex="-1" autocomplete="off" /></div>
+      <label data-en="Client Name" data-bn="ক্লায়েন্টের নাম">Client Name</label>
+      <input id="name" required placeholder="e.g. Farhana Akter" />
+      <label data-en="Phone Number" data-bn="ফোন নম্বর">Phone Number</label>
+      <input id="phone" required placeholder="017XX-XXXXXX" />
+      <label data-en="Package / Service" data-bn="প্যাকেজ / সেবা">Package / Service</label>
+      <select id="svc">
+        <option>HD Bridal Makeover Package</option>
+        <option>Party Makeup &amp; Draping</option>
+        <option>Hair Spa / Rebonding</option>
+        <option>Organic Mehendi / Facial</option>
+      </select>
+      <label data-en="Event / Visit Date" data-bn="অনুষ্ঠান / ভিজিটের তারিখ">Event / Visit Date</label>
+      <input id="date" type="date" required />
+      <label data-en="Optional bKash TrxID (Advance Booking)" data-bn="ঐচ্ছিক বিকাশ TrxID (অগ্রিম বুকিং)">Optional bKash TrxID (Advance Booking)</label>
+      <input id="trx" placeholder="Pending verification" />
+      <button class="btn" type="submit" data-en="Generate QR Booking Slip" data-bn="QR বুকিং স্লিপ তৈরি করুন">Generate QR Booking Slip</button>
+    </form>
+  </div>
+
+  <div class="card slip" id="slipCard">
+    <h3 style="color:var(--primary)" data-en="Booking Slip Ready" data-bn="বুকিং স্লিপ প্রস্তুত">Booking Slip Ready</h3>
+    <p id="slipText" style="font-size:14px;margin-top:6px"></p>
+    <div class="qr-grid">
+      <div class="qr-box"><img id="bookQr" alt="Booking QR" /><small data-en="Parlour Check-in QR" data-bn="পার্লার চেক-ইন QR">Parlour Check-in QR</small></div>
+      <div class="qr-box"><img id="revQr" alt="Review QR" /><small data-en="Google Review QR" data-bn="গুগল রিভিউ QR">Google Review QR</small></div>
+    </div>
+    <button class="btn" onclick="openWA()" data-en="Confirm on WhatsApp (01719-535361)" data-bn="WhatsApp-এ নিশ্চিত করুন (01719-535361)">Confirm on WhatsApp (01719-535361)</button>
+    <button class="btn btn-sec" onclick="dlIcs()" data-en="Save Date Reminder (.ics)" data-bn="তারিখ রিমাইন্ডার (.ics)">Save Date Reminder (.ics)</button>
+  </div>
+
+  <footer>Custom standalone upgrade preview replacing free tiiny.site page.</footer>
+</div>
+<script>
+let lang='en', lastMsg='';
+document.getElementById('date').value = new Date(Date.now()+86400000).toISOString().slice(0,10);
+function toggleLang(){ lang=lang==='en'?'bn':'en'; langBtn.textContent=lang==='en'?'বাংলা':'EN'; document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=el.dataset[lang]); }
+function makeSlip(e){
+  e.preventDefault(); if(e.target.website.value) return false;
+  const n=name.value.trim(), p=phone.value.trim(), s=svc.value, dt=date.value, tx=trx.value.trim();
+  const id='MT-'+Math.floor(1000+Math.random()*9000);
+  lastMsg=`Assalamu Alaikum Moon Touch, Booking ${id}%0AName: ${n}%0APhone: ${p}%0AService: ${s}%0ADate: ${dt}`+(tx?`%0AbKash TrxID: ${tx} (Pending Check)`:'');
+  slipText.textContent=`${id} | ${n} | ${s} | ${dt}`+(tx?` | TrxID: ${tx}`:'');
+  bookQr.src=`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(id+' | '+n+' | '+s)}`;
+  revQr.src=`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent('https://www.google.com/maps/search/?api=1&query=Moon+Touch+Beauty+Fashion+Bogura')}`;
+  slipCard.style.display='block'; return false;
+}
+function openWA(){ window.open('https://wa.me/8801719535361?text='+lastMsg,'_blank'); }
+function dlIcs(){
+  const dt=date.value.replace(/-/g,'');
+  const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${dt}T050000Z\nDTEND:${dt}T070000Z\nSUMMARY:Moon Touch Bridal / Salon Booking\nLOCATION:BK Tower, Jaleswaritola, Bogura\nEND:VEVENT\nEND:VCALENDAR`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='moon-touch-bogura.ics'; a.click();
+}
+</script>
+</body>
+</html>
