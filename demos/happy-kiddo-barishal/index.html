@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Kiddo Barishal | Table & Play Zone Booking Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Happy Kiddo Play Zone and Restaurant",
+  "telephone": "+8801901167450",
+  "email": "happykiddo.playzone@gmail.com",
+  "url": "https://www.happykiddoplayzonerestaurant.com/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jinnat Bhaban, House 231-232, C&B Road, South Alekanda",
+    "addressLocality": "Barishal",
+    "postalCode": "8200",
+    "addressCountry": "BD"
+  },
+  "openingHours": "Mo-Su 11:00-23:00"
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{--p:#d97706;--a:#059669;--bg:#fffbeb;--card:#fff;--t:#1c1917;--m:#57534e}
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--t)}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  header{background:linear-gradient(135deg,#d97706,#ea580c);color:#fff;padding:24px 20px;border-radius:16px;margin-bottom:16px}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  h1{margin:0;font-size:1.3rem}
+  .badge{display:inline-block;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:99px;font-size:.75rem;margin-top:8px}
+  .btn-lang{background:#fff;color:#c2410c;border:0;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+  .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px;color:var(--m)}
+  input,select{width:100%;padding:10px 12px;border:1px solid #d6d3d1;border-radius:10px;font-size:.95rem}
+  .hp{display:none!important}
+  .cta{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+  .wa{background:var(--a);margin-top:8px}
+  .slip{display:none;border:2px dashed var(--p);padding:16px;border-radius:12px;margin-top:12px;background:#fef3c7}
+  #qr{margin:10px auto;width:128px}
+  .foot{font-size:.78rem;color:var(--m);text-align:center;margin:16px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1>Happy Kiddo Play Zone & Restaurant</h1>
+        <span class="badge" id="tSub">Family Table + Kids Play Slot Booking Add-On</span>
+      </div>
+      <button class="btn-lang" onclick="toggleLang()" id="langBtn">বাংলা</button>
+    </div>
+  </header>
+  <div class="card">
+    <h2 style="margin:0 0 6px;font-size:1.1rem" id="fTitle">Reserve Table & Play Zone Pass</h2>
+    <form onsubmit="return genPass(event)">
+      <input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off">
+      <label id="lName">Parent / Guest Name</label>
+      <input type="text" id="gName" required placeholder="e.g. Nadia Rahman">
+      <label id="lPhone">WhatsApp Number</label>
+      <input type="tel" id="gPhone" required placeholder="01XXXXXXXXX">
+      <label id="lType">Booking Type</label>
+      <select id="gType">
+        <option value="Family Dinner + Play Zone">Family Dinner + Play Zone</option>
+        <option value="Birthday Party Reservation">Birthday Party Reservation</option>
+        <option value="Kids Play Pass Only">Kids Play Pass Only</option>
+      </select>
+      <label id="lTrx">bKash Advance TrxID (Optional)</label>
+      <input type="text" id="gTrx" placeholder="Optional for party holds">
+      <button type="submit" class="cta" id="btnGen">Generate QR Reservation Slip</button>
+    </form>
+    <div class="slip" id="slip">
+      <strong id="slipText"></strong>
+      <div id="qr"></div>
+      <button class="cta wa" onclick="openWA()">Confirm on WhatsApp (01901-167450)</button>
+    </div>
+  </div>
+  <p class="foot">South Alekanda, Barishal • Prototype with Google + AI-Search Schema by Hojayfa Labs</p>
+</div>
+<script>
+let bn=false, lastMsg='';
+function toggleLang(){
+  bn=!bn;
+  document.getElementById('langBtn').textContent=bn?'English':'বাংলা';
+  document.getElementById('tSub').textContent=bn?'ফ্যামিলি টেবিল ও কিডস প্লে জোন বুকিং অ্যাড-অন':'Family Table + Kids Play Slot Booking Add-On';
+  document.getElementById('fTitle').textContent=bn?'টেবিল ও প্লে জোন পাস বুক করুন':'Reserve Table & Play Zone Pass';
+  document.getElementById('btnGen').textContent=bn?'QR রিজার্ভেশন স্লিপ তৈরি করুন':'Generate QR Reservation Slip';
+}
+function genPass(e){
+  e.preventDefault();
+  if(document.getElementById('hp').value) return false;
+  const n=document.getElementById('gName').value.trim();
+  const p=document.getElementById('gPhone').value.trim();
+  const tp=document.getElementById('gType').value;
+  const t=document.getElementById('gTrx').value.trim();
+  const id='HK-'+Math.floor(1000+Math.random()*9000);
+  lastMsg=`Happy Kiddo Booking [${id}] | ${n} (${p}) | ${tp}`+(t?` | bKash TrxID: ${t}`:'');
+  document.getElementById('slipText').textContent=lastMsg;
+  const q=document.getElementById('qr'); q.innerHTML='';
+  new QRCode(q,{text:lastMsg,width:128,height:128});
+  document.getElementById('slip').style.display='block';
+  return false;
+}
+function openWA(){ window.open('https://wa.me/8801901167450?text='+encodeURIComponent(lastMsg),'_blank'); }
+</script>
+</body>
+</html>

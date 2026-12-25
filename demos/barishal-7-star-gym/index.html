@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barishal 7 Star Gym | Membership & Trial Pass Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "Barishal 7 Star Gym",
+  "telephone": "+8801317854545",
+  "email": "bs7stargym@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Haydar Manson, Rupatoli Housing Estate Main Gate",
+    "addressLocality": "Barishal",
+    "postalCode": "8200",
+    "addressCountry": "BD"
+  },
+  "openingHours": "Mo-Th,Sa-Su 07:00-11:00,14:00-22:30"
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{--p:#b91c1c;--a:#16a34a;--bg:#0f172a;--card:#1e293b;--t:#f8fafc;--m:#94a3b8}
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--t)}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  header{background:linear-gradient(135deg,#991b1b,#dc2626);padding:24px 20px;border-radius:16px;margin-bottom:16px}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  h1{margin:0;font-size:1.35rem}
+  .badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;font-size:.75rem;margin-top:8px}
+  .btn-lang{background:#fff;color:#991b1b;border:0;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+  .card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px}
+  label{display:block;font-size:.85rem;color:var(--m);margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #334155;background:#0f172a;color:#fff;border-radius:10px;font-size:.95rem}
+  .hp{display:none!important}
+  .cta{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+  .wa{background:var(--a);margin-top:8px}
+  .slip{display:none;border:2px dashed #f87171;padding:16px;border-radius:12px;margin-top:12px;background:#0f172a}
+  #qr{margin:10px auto;width:128px;background:#fff;padding:6px;border-radius:8px}
+  .foot{font-size:.78rem;color:var(--m);text-align:center;margin:16px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1>Barishal 7 Star Gym</h1>
+        <span class="badge" id="tSub">AC Gym • Separate Shifts • Student Packages</span>
+      </div>
+      <button class="btn-lang" onclick="toggleLang()" id="langBtn">বাংলা</button>
+    </div>
+  </header>
+  <div class="card">
+    <h2 style="margin:0 0 6px;font-size:1.1rem" id="fTitle">Claim Free QR Trial Pass</h2>
+    <form onsubmit="return genPass(event)">
+      <input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off">
+      <label id="lName">Full Name</label>
+      <input type="text" id="gName" required placeholder="e.g. Tanvir Ahmed">
+      <label id="lPhone">WhatsApp Number</label>
+      <input type="tel" id="gPhone" required placeholder="01XXXXXXXXX">
+      <label id="lShift">Preferred Shift</label>
+      <select id="gShift">
+        <option value="Morning (7-11 AM)">Morning (7-11 AM)</option>
+        <option value="Women's Dedicated Shift">Women's Dedicated Shift</option>
+        <option value="Evening (2-10:30 PM)">Evening (2-10:30 PM)</option>
+      </select>
+      <label id="lPlan">Package Interest</label>
+      <select id="gPlan">
+        <option value="1-Day Free Trial">1-Day Free Trial</option>
+        <option value="Student 6-Month Plan">Student 6-Month Plan</option>
+        <option value="Student 1-Year Plan">Student 1-Year Plan</option>
+      </select>
+      <label id="lTrx">bKash TrxID (Optional for advance admission)</label>
+      <input type="text" id="gTrx" placeholder="Optional">
+      <button type="submit" class="cta" id="btnGen">Generate QR Trial Pass</button>
+    </form>
+    <div class="slip" id="slip">
+      <strong id="slipText"></strong>
+      <div id="qr"></div>
+      <button class="cta wa" onclick="openWA()">Confirm on WhatsApp (01317-854545)</button>
+    </div>
+  </div>
+  <p class="foot">Haydar Manson, Housing Estate Main Gate, Barishal • LocalBusiness Schema Demo by Hojayfa Labs</p>
+</div>
+<script>
+let bn=false, lastMsg='';
+function toggleLang(){
+  bn=!bn;
+  document.getElementById('langBtn').textContent=bn?'English':'বাংলা';
+  document.getElementById('tSub').textContent=bn?'এসি জিম • আলাদা শিফট • স্টুডেন্ট প্যাকেজ':'AC Gym • Separate Shifts • Student Packages';
+  document.getElementById('fTitle').textContent=bn?'ফ্রি QR ট্রায়াল পাস নিন':'Claim Free QR Trial Pass';
+  document.getElementById('lName').textContent=bn?'পূর্ণ নাম':'Full Name';
+  document.getElementById('lPhone').textContent=bn?'হোয়াটসঅ্যাপ নম্বর':'WhatsApp Number';
+  document.getElementById('lShift').textContent=bn?'পছন্দের শিফট':'Preferred Shift';
+  document.getElementById('lPlan').textContent=bn?'প্যাকেজ পছন্দ':'Package Interest';
+  document.getElementById('btnGen').textContent=bn?'QR ট্রায়াল পাস তৈরি করুন':'Generate QR Trial Pass';
+}
+function genPass(e){
+  e.preventDefault();
+  if(document.getElementById('hp').value) return false;
+  const n=document.getElementById('gName').value.trim();
+  const p=document.getElementById('gPhone').value.trim();
+  const s=document.getElementById('gShift').value;
+  const pl=document.getElementById('gPlan').value;
+  const t=document.getElementById('gTrx').value.trim();
+  const id='7SG-'+Math.floor(1000+Math.random()*9000);
+  lastMsg=`Barishal 7 Star Gym [${id}] | ${n} (${p}) | ${s} | ${pl}`+(t?` | bKash TrxID: ${t}`:'');
+  document.getElementById('slipText').textContent=lastMsg;
+  const q=document.getElementById('qr'); q.innerHTML='';
+  new QRCode(q,{text:lastMsg,width:128,height:128});
+  document.getElementById('slip').style.display='block';
+  return false;
+}
+function openWA(){ window.open('https://wa.me/8801317854545?text='+encodeURIComponent(lastMsg),'_blank'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mizan's Care Barishal | IELTS & Spoken English Registration Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Mizan's Care Barishal",
+  "telephone": "+8801329632210",
+  "email": "mizanscare.english@gmail.com",
+  "url": "https://mizanscare.com/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Opposite BM College Mosque Gate Lane, Ferdous Villa (2nd Floor)",
+    "addressLocality": "Barishal",
+    "postalCode": "8200",
+    "addressCountry": "BD"
+  },
+  "openingHours": "Mo-Su 09:00-20:00"
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{--p:#0f4c81;--a:#059669;--bg:#f8fafc;--card:#fff;--t:#0f172a;--m:#475569}
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--t)}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  header{background:linear-gradient(135deg,#0f4c81,#1e3a8a);color:#fff;padding:24px 20px;border-radius:16px;margin-bottom:16px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  h1{margin:0;font-size:1.35rem}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;font-size:.75rem;margin-top:8px}
+  .btn-lang{background:#fff;color:var(--p);border:0;padding:6px 12px;border-radius:8px;font-weight:600;cursor:pointer}
+  .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(15,23,42,.06);margin-bottom:14px}
+  label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px;color:var(--m)}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:.95rem}
+  .hp{display:none!important}
+  .cta{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+  .wa{background:var(--a);margin-top:8px}
+  .ics{background:#334155;margin-top:8px}
+  .slip{display:none;border:2px dashed var(--p);padding:16px;border-radius:12px;margin-top:12px;background:#eff6ff}
+  #qr{margin:10px auto;width:128px}
+  .foot{font-size:.78rem;color:var(--m);text-align:center;margin:16px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1 id="tTitle">Mizan's Care Barishal</h1>
+        <span class="badge" id="tSub">HTTPS Demo • IDP Exam Venue & IELTS Prep</span>
+      </div>
+      <button class="btn-lang" onclick="toggleLang()" id="langBtn">বাংলা</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2 style="margin:0 0 6px;font-size:1.1rem" id="fTitle">Book Free Demo Class or Mock Test Seat</h2>
+    <p style="margin:0 0 8px;color:var(--m);font-size:.88rem" id="fDesc">Instant QR admit slip, calendar reminder, and optional bKash TrxID field for zero-cost tracking.</p>
+    <form onsubmit="return genSlip(event)">
+      <input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off">
+      <label id="lName">Student Name</label>
+      <input type="text" id="sName" required placeholder="e.g. Rafiq Islam">
+      <label id="lPhone">Mobile / WhatsApp</label>
+      <input type="tel" id="sPhone" required placeholder="01XXXXXXXXX">
+      <label id="lCourse">Select Course / Test</label>
+      <select id="sCourse">
+        <option value="IELTS Preparation">IELTS Preparation</option>
+        <option value="Spoken English">Spoken English</option>
+        <option value="Kids' English">Kids' English</option>
+        <option value="Free Mock Test Slot">Free Mock Test Slot</option>
+      </select>
+      <label id="lTrx">bKash TrxID (Optional — leave blank for free demo)</label>
+      <input type="text" id="sTrx" placeholder="e.g. BL48K92XYZ">
+      <button type="submit" class="cta" id="btnGen">Generate QR Admit Slip</button>
+    </form>
+
+    <div class="slip" id="slip">
+      <strong id="slipText"></strong>
+      <div id="qr"></div>
+      <button class="cta wa" id="waBtn" onclick="openWA()">Confirm on WhatsApp (01329-632210)</button>
+      <button class="cta ics" onclick="dlICS()" id="icsBtn">Save Reminder (.ics)</button>
+    </div>
+  </div>
+  <p class="foot">BM College Mosque Gate Lane, Barishal • Prototype with Google + AI-Search JSON-LD Schema by Hojayfa Labs</p>
+</div>
+<script>
+let bn=false, lastMsg='';
+function toggleLang(){
+  bn=!bn;
+  document.getElementById('langBtn').textContent=bn?'English':'বাংলা';
+  document.getElementById('tSub').textContent=bn?'HTTPS ডেমো • IDP এক্সাম ভেন্যু ও IELTS প্রস্তুতি':'HTTPS Demo • IDP Exam Venue & IELTS Prep';
+  document.getElementById('fTitle').textContent=bn?'ফ্রি ডেমো ক্লাস বা মক টেস্ট সিট বুক করুন':'Book Free Demo Class or Mock Test Seat';
+  document.getElementById('lName').textContent=bn?'শিক্ষার্থীর নাম':'Student Name';
+  document.getElementById('lPhone').textContent=bn?'মোবাইল / হোয়াটসঅ্যাপ':'Mobile / WhatsApp';
+  document.getElementById('lCourse').textContent=bn?'কোর্স / টেস্ট নির্বাচন করুন':'Select Course / Test';
+  document.getElementById('lTrx').textContent=bn?'বিকাশ TrxID (ঐচ্ছিক — ফ্রি ডেমোর জন্য খালি রাখুন)':'bKash TrxID (Optional — leave blank for free demo)';
+  document.getElementById('btnGen').textContent=bn?'QR অ্যাডমিট স্লিপ তৈরি করুন':'Generate QR Admit Slip';
+  document.getElementById('icsBtn').textContent=bn?'রিমাইন্ডার সেভ করুন (.ics)':'Save Reminder (.ics)';
+}
+function genSlip(e){
+  e.preventDefault();
+  if(document.getElementById('hp').value) return false;
+  const n=document.getElementById('sName').value.trim();
+  const p=document.getElementById('sPhone').value.trim();
+  const c=document.getElementById('sCourse').value;
+  const t=document.getElementById('sTrx').value.trim();
+  const id='MC-'+Math.floor(1000+Math.random()*9000);
+  lastMsg=`Mizan's Care Booking [${id}] | Name: ${n} | Phone: ${p} | Course: ${c}`+(t?` | bKash TrxID: ${t}`:'');
+  document.getElementById('slipText').textContent=lastMsg;
+  const q=document.getElementById('qr'); q.innerHTML='';
+  new QRCode(q,{text:lastMsg,width:128,height:128});
+  document.getElementById('slip').style.display='block';
+  return false;
+}
+function openWA(){ window.open('https://wa.me/8801329632210?text='+encodeURIComponent(lastMsg),'_blank'); }
+function dlICS(){
+  const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Mizan's Care Demo Class\nDESCRIPTION:${lastMsg}\nDTSTART:20261227T040000Z\nDTEND:20261227T050000Z\nLOCATION:BM College Rd, Barishal\nEND:VEVENT\nEND:VCALENDAR`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='mizans-care-slot.ics'; a.click();
+}
+</script>
+</body>
+</html>
