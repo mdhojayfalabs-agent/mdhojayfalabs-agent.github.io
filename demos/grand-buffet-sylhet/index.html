@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Grand Buffet & Banquet Hall | RB Complex, Sylhet</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#b45309">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Grand Buffet Restaurant & Banquet Hall","address":{"@type":"PostalAddress","streetAddress":"RB Complex, Level 4, East Zindabazar","addressLocality":"Sylhet","postalCode":"3100","addressCountry":"BD"},"telephone":"+8801320885575"}
+</script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
+body{background:#fffbeb;color:#0f172a;padding:16px}
+.wrap{max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(180,83,9,.1)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.badge{background:#fef3c7;color:#b45309;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+button.lang{border:1px solid #cbd5e1;background:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+h1{font-size:22px;color:#b45309;margin-bottom:6px}
+.sub{font-size:14px;color:#475569;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+.hp{position:absolute;left:-9999px}
+.btn{width:100%;background:#b45309;color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:700;margin-top:16px;cursor:pointer}
+.btn-wa{background:#16a34a;margin-top:8px}
+.slip{display:none;margin-top:18px;border:2px dashed #b45309;border-radius:12px;padding:14px;text-align:center;background:#fffbeb}
+.slip img{margin:10px auto;display:block;border-radius:8px}
+.meta{font-size:12px;color:#64748b;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge">RB Complex · Level 4</span>
+    <button class="lang" onclick="toggleLang()" id="lbtn">বাংলা</button>
+  </div>
+  <h1 id="title">Grand Buffet & Banquet Hall</h1>
+  <p class="sub" id="sub">Instant buffet table hold & banquet hall inquiry slip for groups and events in Sylhet.</p>
+  <form onsubmit="reserve(event)">
+    <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off">
+    <label id="l1">Your Name</label>
+    <input id="gname" required placeholder="e.g. Sajid Islam">
+    <label id="l2">Phone Number</label>
+    <input id="gphone" required placeholder="01XXXXXXXXX">
+    <label id="l3">Booking Type</label>
+    <select id="btype">
+      <option value="Lunch Buffet Table">Lunch Buffet Table</option>
+      <option value="Dinner Buffet Table">Dinner Buffet Table</option>
+      <option value="Banquet Hall Event (50+ guests)">Banquet Hall Event (50+ guests)</option>
+      <option value="Corporate / Family Party">Corporate / Family Party</option>
+    </select>
+    <label id="l4">Guest Count</label>
+    <input type="number" id="guests" min="1" value="6" required>
+    <label id="l5">Date</label>
+    <input type="date" id="gdate" required>
+    <label id="l6">Optional bKash Advance TrxID</label>
+    <input id="trx" placeholder="Optional">
+    <button type="submit" class="btn" id="sbtn">Generate QR Reservation Slip</button>
+  </form>
+  <div class="slip" id="slip">
+    <strong>Reservation Slip Ready</strong>
+    <p id="sinfo" style="font-size:13px;margin-top:6px"></p>
+    <img id="qr" width="140" height="140" alt="QR Slip">
+    <a id="wa" target="_blank" rel="noopener"><button type="button" class="btn btn-wa" id="wabtn">Confirm on WhatsApp</button></a>
+  </div>
+  <p class="meta">PWA installable + optional $0 Google Sheets & Telegram Bot alerts. Demo by Hojayfa Labs.</p>
+</div>
+<script>
+let bn=false;
+const d=document.getElementById('gdate');d.valueAsDate=new Date();
+function toggleLang(){
+  bn=!bn;
+  document.getElementById('lbtn').textContent=bn?'EN':'বাংলা';
+  document.getElementById('title').textContent=bn?'গ্র্যান্ড বুফে রেস্টুরেন্ট ও ব্যাঙ্কুয়েট হল':'Grand Buffet & Banquet Hall';
+  document.getElementById('sub').textContent=bn?'সিলেটে গ্রুপ ডিনার, বুফে টেবিল ও ব্যাঙ্কুয়েট হল বুকিংয়ের দ্রুত QR স্লিপ।':'Instant buffet table hold & banquet hall inquiry slip for groups and events in Sylhet.';
+  document.getElementById('l1').textContent=bn?'আপনার নাম':'Your Name';
+  document.getElementById('l2').textContent=bn?'মোবাইল নম্বর':'Phone Number';
+  document.getElementById('l3').textContent=bn?'বুকিংয়ের ধরন':'Booking Type';
+  document.getElementById('l4').textContent=bn?'অতিথি সংখ্যা':'Guest Count';
+  document.getElementById('l5').textContent=bn?'তারিখ':'Date';
+  document.getElementById('l6').textContent=bn?'ঐচ্ছিক বিকাশ অগ্রিম TrxID':'Optional bKash Advance TrxID';
+  document.getElementById('sbtn').textContent=bn?'QR বুকিং স্লিপ তৈরি করুন':'Generate QR Reservation Slip';
+  document.getElementById('wabtn').textContent=bn?'WhatsApp-এ কনফার্ম করুন':'Confirm on WhatsApp';
+}
+function reserve(e){
+  e.preventDefault();
+  if(document.querySelector('[name="website_url"]').value) return;
+  const n=document.getElementById('gname').value.trim();
+  const p=document.getElementById('gphone').value.trim();
+  const bt=document.getElementById('btype').value;
+  const g=document.getElementById('guests').value;
+  const dt=document.getElementById('gdate').value;
+  const t=document.getElementById('trx').value.trim();
+  const id='GBS-'+Math.floor(1000+Math.random()*9000);
+  const txt=`Grand Buffet ${id} | ${n} | ${p} | ${bt} | Guests:${g} | ${dt}${t?' | bKash:'+t:''}`;
+  document.getElementById('sinfo').textContent=`${id} · ${n} · ${g} guests · ${bt} (${dt})`;
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=140x140&data='+encodeURIComponent(txt);
+  document.getElementById('wa').href='https://wa.me/8801320885575?text='+encodeURIComponent(txt);
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

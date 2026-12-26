@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hasan's IELTS Academy | Airport Rd, Sylhet</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c2d12">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Hasan's IELTS Academy","address":{"@type":"PostalAddress","streetAddress":"Airport Rd, Hazrat Shahjalal","addressLocality":"Sylhet","postalCode":"3100","addressCountry":"BD"},"telephone":"+8801777635108"}
+</script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
+body{background:#fff7ed;color:#0f172a;padding:16px}
+.wrap{max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(124,45,18,.1)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.badge{background:#ffedd5;color:#7c2d12;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+button.lang{border:1px solid #cbd5e1;background:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+h1{font-size:22px;color:#7c2d12;margin-bottom:6px}
+.sub{font-size:14px;color:#475569;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+.hp{position:absolute;left:-9999px}
+.btn{width:100%;background:#7c2d12;color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:700;margin-top:16px;cursor:pointer}
+.btn-wa{background:#16a34a;margin-top:8px}
+.slip{display:none;margin-top:18px;border:2px dashed #7c2d12;border-radius:12px;padding:14px;text-align:center;background:#fff7ed}
+.slip img{margin:10px auto;display:block;border-radius:8px}
+.meta{font-size:12px;color:#64748b;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge">Airport Rd · Sylhet</span>
+    <button class="lang" onclick="toggleLang()" id="lbtn">বাংলা</button>
+  </div>
+  <h1 id="title">Hasan's IELTS Academy</h1>
+  <p class="sub" id="sub">Fast mock-test seat booking & counseling QR slip add-on for mobile visitors.</p>
+  <form onsubmit="book(event)">
+    <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off">
+    <label id="l1">Student Name</label>
+    <input id="sname" required placeholder="e.g. Mahfuz Rahman">
+    <label id="l2">Phone Number</label>
+    <input id="sphone" required placeholder="01XXXXXXXXX">
+    <label id="l3">Booking Type</label>
+    <select id="btype">
+      <option value="Full IELTS Mock Test">Full IELTS Mock Test</option>
+      <option value="Free Counseling Session">Free Counseling Session</option>
+      <option value="Evening Batch Registration">Evening Batch Registration</option>
+      <option value="Morning Batch Registration">Morning Batch Registration</option>
+    </select>
+    <label id="l4">Preferred Date</label>
+    <input type="date" id="bdate" required>
+    <label id="l5">Optional bKash TrxID</label>
+    <input id="trx" placeholder="Optional">
+    <button type="submit" class="btn" id="sbtn">Generate QR Admit Slip</button>
+  </form>
+  <div class="slip" id="slip">
+    <strong>Admit Slip Ready</strong>
+    <p id="sinfo" style="font-size:13px;margin-top:6px"></p>
+    <img id="qr" width="140" height="140" alt="QR Admit Slip">
+    <a id="wa" target="_blank" rel="noopener"><button type="button" class="btn btn-wa" id="wabtn">Confirm on WhatsApp</button></a>
+  </div>
+  <p class="meta">PWA installable + optional $0 Google Sheets & Telegram Bot alerts. Demo by Hojayfa Labs.</p>
+</div>
+<script>
+let bn=false;
+const d=document.getElementById('bdate');d.valueAsDate=new Date();
+function toggleLang(){
+  bn=!bn;
+  document.getElementById('lbtn').textContent=bn?'EN':'বাংলা';
+  document.getElementById('title').textContent=bn?"হাসানস আইইএলটিএস একাডেমি":"Hasan's IELTS Academy";
+  document.getElementById('sub').textContent=bn?'মোবাইল ভিজিটরদের জন্য দ্রুত মক টেস্ট সিট বুকিং ও কাউন্সেলিং QR স্লিপ।':'Fast mock-test seat booking & counseling QR slip add-on for mobile visitors.';
+  document.getElementById('l1').textContent=bn?'শিক্ষার্থীর নাম':'Student Name';
+  document.getElementById('l2').textContent=bn?'মোবাইল নম্বর':'Phone Number';
+  document.getElementById('l3').textContent=bn?'বুকিংয়ের ধরন':'Booking Type';
+  document.getElementById('l4').textContent=bn?'পছন্দের তারিখ':'Preferred Date';
+  document.getElementById('l5').textContent=bn?'ঐচ্ছিক বিকাশ TrxID':'Optional bKash TrxID';
+  document.getElementById('sbtn').textContent=bn?'QR অ্যাডমিট স্লিপ তৈরি করুন':'Generate QR Admit Slip';
+  document.getElementById('wabtn').textContent=bn?'WhatsApp-এ কনফার্ম করুন':'Confirm on WhatsApp';
+}
+function book(e){
+  e.preventDefault();
+  if(document.querySelector('[name="website_url"]').value) return;
+  const n=document.getElementById('sname').value.trim();
+  const p=document.getElementById('sphone').value.trim();
+  const bt=document.getElementById('btype').value;
+  const dt=document.getElementById('bdate').value;
+  const t=document.getElementById('trx').value.trim();
+  const id='HIA-'+Math.floor(1000+Math.random()*9000);
+  const txt=`Hasans IELTS ${id} | ${n} | ${p} | ${bt} | ${dt}${t?' | bKash:'+t:''}`;
+  document.getElementById('sinfo').textContent=`${id} · ${n} · ${bt} (${dt})`;
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=140x140&data='+encodeURIComponent(txt);
+  document.getElementById('wa').href='https://wa.me/8801777635108?text='+encodeURIComponent(txt);
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

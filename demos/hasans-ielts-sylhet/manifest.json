@@ -1,0 +1,8 @@
+{
+  "name": "Hasan's IELTS Academy",
+  "short_name": "Hasan IELTS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#7c2d12"
+}

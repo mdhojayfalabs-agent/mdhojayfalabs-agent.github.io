@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bangla Dental Care | Amborkhana, Sylhet</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f766e">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dentist","name":"Bangla Dental Care","address":{"@type":"PostalAddress","streetAddress":"Waves B, 95/A Shohid View (Ground Floor), Amborkhana","addressLocality":"Sylhet","postalCode":"3100","addressCountry":"BD"},"telephone":"+8801341599492","openingHours":"Sa-Th 16:00-21:00"}
+</script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
+body{background:#f8fafc;color:#0f172a;line-height:1.5;padding:16px}
+.wrap{max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(15,23,42,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.badge{background:#ccfbf1;color:#0f766e;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+button.lang{border:1px solid #cbd5e1;background:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+h1{font-size:22px;color:#0f766e;margin-bottom:6px}
+.sub{font-size:14px;color:#475569;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+.hp{position:absolute;left:-9999px}
+.btn{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:700;margin-top:16px;cursor:pointer}
+.btn-wa{background:#16a34a;margin-top:8px}
+.slip{display:none;margin-top:18px;border:2px dashed #0f766e;border-radius:12px;padding:14px;text-align:center;background:#f0fdfa}
+.slip img{margin:10px auto;display:block;border-radius:8px}
+.meta{font-size:12px;color:#64748b;margin-top:16px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge" id="bdg">Sylhet · Amborkhana</span>
+    <button class="lang" onclick="toggleLang()" id="lbtn">বাংলা</button>
+  </div>
+  <h1 id="title">Bangla Dental Care</h1>
+  <p class="sub" id="sub">Fast online serial slip for Dr. Md. Mushfiqul Hasan's chamber (Sat-Thu, 4 PM to 9 PM). Live PWA demo: add to home screen anytime.</p>
+  <form id="bf" onsubmit="book(event)">
+    <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off">
+    <label id="l1">Patient Name</label>
+    <input id="pname" required placeholder="e.g. Tanvir Ahmed">
+    <label id="l2">Phone Number</label>
+    <input id="pphone" required placeholder="01XXXXXXXXX">
+    <label id="l3">Treatment Needed</label>
+    <select id="svc">
+      <option value="General Checkup (500-800 BDT)">General Checkup (500-800 BDT)</option>
+      <option value="Scaling & Polishing (1,500-2,500 BDT)">Scaling & Polishing (1,500-2,500 BDT)</option>
+      <option value="Root Canal Treatment (4,000-7,000 BDT)">Root Canal Treatment (4,000-7,000 BDT)</option>
+      <option value="Dental Crown / Bridge (5,000-12,000 BDT)">Dental Crown / Bridge (5,000-12,000 BDT)</option>
+    </select>
+    <label id="l4">Preferred Date</label>
+    <input type="date" id="pdate" required>
+    <label id="l5">Optional bKash TrxID (for priority hold)</label>
+    <input id="trx" placeholder="Optional">
+    <button type="submit" class="btn" id="sbtn">Generate QR Serial Slip</button>
+  </form>
+  <div class="slip" id="slip">
+    <strong id="stitle">Serial Request Ready</strong>
+    <p id="sinfo" style="font-size:13px;margin-top:6px"></p>
+    <img id="qr" width="140" height="140" alt="QR Slip">
+    <a id="wa" target="_blank" rel="noopener"><button type="button" class="btn btn-wa" id="wabtn">Confirm on WhatsApp</button></a>
+  </div>
+  <p class="meta" id="foot">Optional $0 backend: Google Sheets ledger + instant Telegram alert. Demo prototype by Hojayfa Labs.</p>
+</div>
+<script>
+let bn=false;
+const d=document.getElementById('pdate');d.valueAsDate=new Date();
+function toggleLang(){
+  bn=!bn;
+  document.getElementById('lbtn').textContent=bn?'EN':'বাংলা';
+  document.getElementById('title').textContent=bn?'বাংলা ডেন্টাল কেয়ার':'Bangla Dental Care';
+  document.getElementById('sub').textContent=bn?'ডাঃ মোঃ মুশফিকুল হাসানের চেম্বারের দ্রুত অনলাইন সিরিয়াল স্লিপ (শনি-বৃহঃ, বিকাল ৪টা-রাত ৯টা)। ফোনের হোম স্ক্রিনে অ্যাপের মতো যোগ করুন।':"Fast online serial slip for Dr. Md. Mushfiqul Hasan's chamber (Sat-Thu, 4 PM to 9 PM). Live PWA demo: add to home screen anytime.";
+  document.getElementById('l1').textContent=bn?'রোগীর নাম':'Patient Name';
+  document.getElementById('l2').textContent=bn?'মোবাইল নম্বর':'Phone Number';
+  document.getElementById('l3').textContent=bn?'চিকিৎসার ধরন':'Treatment Needed';
+  document.getElementById('l4').textContent=bn?'তারিখ':'Preferred Date';
+  document.getElementById('l5').textContent=bn?'ঐচ্ছিক বিকাশ TrxID (অগ্রাধিকারের জন্য)':'Optional bKash TrxID (for priority hold)';
+  document.getElementById('sbtn').textContent=bn?'QR সিরিয়াল স্লিপ তৈরি করুন':'Generate QR Serial Slip';
+  document.getElementById('wabtn').textContent=bn?'WhatsApp-এ কনফার্ম করুন':'Confirm on WhatsApp';
+}
+function book(e){
+  e.preventDefault();
+  if(document.querySelector('[name="website_url"]').value) return;
+  const n=document.getElementById('pname').value.trim();
+  const p=document.getElementById('pphone').value.trim();
+  const s=document.getElementById('svc').value;
+  const dt=document.getElementById('pdate').value;
+  const t=document.getElementById('trx').value.trim();
+  const id='BDC-'+Math.floor(1000+Math.random()*9000);
+  const txt=`Bangla Dental Serial ${id} | ${n} | ${p} | ${s} | ${dt}${t?' | bKash:'+t:''}`;
+  document.getElementById('sinfo').textContent=`${id} · ${n} · ${s} (${dt})`;
+  document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=140x140&data='+encodeURIComponent(txt);
+  document.getElementById('wa').href='https://wa.me/8801341599492?text='+encodeURIComponent(txt);
+  document.getElementById('slip').style.display='block';
+}
+</script>
+</body>
+</html>

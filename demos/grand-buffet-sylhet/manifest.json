@@ -1,0 +1,8 @@
+{
+  "name": "Grand Buffet Sylhet",
+  "short_name": "Grand Buffet",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#b45309"
+}
