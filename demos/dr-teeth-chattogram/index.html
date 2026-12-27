@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Dr. Teeth Family Dental Clinic | Multi-Branch Booking & Care Pass Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Dr. Teeth Family Dental Clinic",
+  "telephone": "+8801999961517",
+  "email": "info@drteethfamilydental.com",
+  "address": {"@type": "PostalAddress", "streetAddress": "A.S Tower (Level 6), Prabortak Circle", "addressLocality": "Chattogram", "addressCountry": "BD"}
+}
+</script>
+<style>
+  :root{--bg:#f0fdfa;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#0f766e;--accent:#14b8a6;--line:#ccfbf1}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#134e4a,#0f766e);color:#fff;padding:40px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:27px;margin-bottom:8px}
+  .hero p{max-width:580px;margin:0 auto;color:#ccfbf1;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(15,118,110,.06)}
+  h2{font-size:18px;margin-bottom:10px;color:#115e59}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-outline{background:#fff;color:var(--brand);border:1px solid var(--brand);margin-top:10px}
+  .ok{margin-top:12px;padding:12px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:10px;font-size:14px;display:none}
+  .stamps{display:flex;gap:10px;margin:14px 0}
+  .stamp{width:46px;height:46px;border-radius:12px;border:2px dashed #5eead4;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0f766e;background:#f0fdfa}
+  .stamp.done{background:#0f766e;color:#fff;border-style:solid;border-color:#0f766e}
+  .meta{font-size:13px;color:var(--muted)}
+  .branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .br{border:1px solid #cbd5e1;border-radius:10px;padding:9px;font-size:13px;cursor:pointer;text-align:center}
+  .br.active{background:#ccfbf1;border-color:var(--brand);font-weight:600}
+  footer{text-align:center;font-size:12px;color:#64748b;margin-top:16px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">Replaces mailto: drafts with instant booking</div>
+  <h1>Dr. Teeth Family Dental Clinic</h1>
+  <p>Prabortak &amp; Chandgaon branches, Chattogram. Direct appointment serial booking plus a patient check-in care pass.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Instant Appointment Slip</h2>
+      <div class="branches">
+        <div class="br active" onclick="pickBranch(this,'Prabortak Branch')">Prabortak Circle</div>
+        <div class="br" onclick="pickBranch(this,'Bahaddarhat / Chandgaon')">Bahaddarhat Branch</div>
+      </div>
+      <form onsubmit="bookDental(event)">
+        <div class="hp"><label>Website<input type="text" id="website_url" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" id="branch" value="Prabortak Branch">
+        <label for="pname">Patient Name</label>
+        <input id="pname" required placeholder="e.g., Tanvir Ahmed">
+        <label for="pphone">Phone / WhatsApp</label>
+        <input id="pphone" required placeholder="01XXXXXXXXX">
+        <label for="service">Treatment Needed</label>
+        <select id="service">
+          <option>Scaling &amp; Polishing</option>
+          <option>Root Canal Consultation</option>
+          <option>Clear Aligners / Braces</option>
+          <option>Tooth Filling / Emergency</option>
+          <option>Implant &amp; Cosmetic Care</option>
+        </select>
+        <button class="btn" type="submit">Confirm Demo Serial</button>
+      </form>
+      <div id="dentalOk" class="ok"></div>
+      <p class="meta" style="margin-top:10px">Hotline: +880 1999-961517 · Forms include hidden honeypot + time-trap anti-spam.</p>
+    </section>
+
+    <section class="card">
+      <h2>Patient Care Stamp Card (QR Preview)</h2>
+      <p class="meta">Save patient visits right on their phone without installing an app. Every 5th checkup unlocks a complimentary polish or priority slot.</p>
+      <div class="stamps" id="stampRow"></div>
+      <p class="meta" id="stampText"></p>
+      <button class="btn btn-outline" type="button" onclick="addStamp()">Simulate Desk QR Scan (+1 Visit)</button>
+      <button class="btn btn-outline" type="button" onclick="resetStamps()">Reset Card</button>
+      <p class="meta" style="margin-top:12px">In live deployment, staff scan a desk QR or click confirm to send serials to Google Sheets + Telegram instantly.</p>
+    </section>
+  </div>
+  <footer>Interactive demo created for Dr. Teeth Family Dental Clinic (Chattogram) · Preview mode only.</footer>
+</main>
+
+<script>
+const loadedAt = Date.now();
+function pickBranch(el, name){
+  document.querySelectorAll('.br').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('branch').value = name;
+}
+function bookDental(e){
+  e.preventDefault();
+  if (document.getElementById('website_url').value) return;
+  if (Date.now() - loadedAt < 1200) return;
+  const serial = 'DT-' + Math.floor(100 + Math.random()*900);
+  const name = document.getElementById('pname').value.trim();
+  const branch = document.getElementById('branch').value;
+  const svc = document.getElementById('service').value;
+  const box = document.getElementById('dentalOk');
+  box.style.display = 'block';
+  box.textContent = 'Serial ' + serial + ' logged for ' + name + ' at ' + branch + ' (' + svc + '). No email app needed when live.';
+}
+const KEY = 'dr_teeth_demo_stamps';
+function renderStamps(){
+  const count = Math.min(5, Number(localStorage.getItem(KEY) || 1));
+  const row = document.getElementById('stampRow');
+  row.innerHTML = '';
+  for (let i=1; i<=5; i++){
+    const d = document.createElement('div');
+    d.className = 'stamp' + (i<=count ? ' done' : '');
+    d.textContent = i<=count ? '✓' : i;
+    row.appendChild(d);
+  }
+  document.getElementById('stampText').textContent = count === 5
+    ? '5/5 visits complete: reward unlocked!'
+    : count + '/5 checkups collected on this device.';
+}
+function addStamp(){
+  const c = Number(localStorage.getItem(KEY) || 1);
+  localStorage.setItem(KEY, Math.min(5, c + 1));
+  renderStamps();
+}
+function resetStamps(){
+  localStorage.setItem(KEY, 0);
+  renderStamps();
+}
+renderStamps();
+</script>
+</body>
+</html>

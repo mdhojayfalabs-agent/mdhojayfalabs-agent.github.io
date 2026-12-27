@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>Bhasha Skool Narayanganj | IELTS & Language Admission Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Bhasha Skool",
+  "address": {"@type": "PostalAddress", "streetAddress": "3rd Floor, Sahera Zaman Emporium, Balur Math", "addressLocality": "Narayanganj", "postalCode": "1400", "addressCountry": "BD"},
+  "telephone": "+8801790313366",
+  "email": "info@bhashaskool.com"
+}
+</script>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--brand:#1d4ed8;--accent:#0ea5e9;--line:#e2e8f0}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:42px 20px 36px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:12px;margin-bottom:12px}
+  h1{font-size:28px;margin-bottom:8px;letter-spacing:-.02em}
+  .hero p{max-width:580px;margin:0 auto 18px;color:#cbd5e1;font-size:15px}
+  .toggle{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+  .toggle button{border:0;background:transparent;color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+  .toggle button.active{background:#fff;color:#0f172a;font-weight:600}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+  .card h2{font-size:18px;margin-bottom:10px}
+  .course{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;transition:.15s}
+  .course:hover,.course.selected{border-color:var(--brand);background:#eff6ff}
+  .course strong{display:block;font-size:15px}
+  .course span{font-size:13px;color:var(--muted)}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn:hover{background:#1e40af}
+  .ok{margin-top:12px;padding:12px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:10px;font-size:14px;display:none}
+  .meta{font-size:13px;color:var(--muted);margin-top:8px}
+  .badge{display:inline-block;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+  footer{text-align:center;font-size:12px;color:#64748b;padding-top:12px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill" data-en="HTTPS Upgrade & Admission Prototype" data-bn="HTTPS আপগ্রেড ও ভর্তি ডেমো">HTTPS Upgrade & Admission Prototype</div>
+  <h1>Bhasha Skool</h1>
+  <p data-en="Balur Math, Narayanganj. Fast mobile-first course selection, seat reservation slip, and instant mock-test booking." data-bn="বালুর মাঠ, নারায়ণগঞ্জ। মোবাইল থেকে দ্রুত কোর্স নির্বাচন, সিট বুকিং স্লিপ ও মক-টেস্ট রেজিস্ট্রেশন।">Balur Math, Narayanganj. Fast mobile-first course selection, seat reservation slip, and instant mock-test booking.</p>
+  <div class="toggle">
+    <button id="btnEn" class="active" onclick="setLang('en')">English</button>
+    <button id="btnBn" onclick="setLang('bn')">বাংলা</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <span class="badge">Live Batch Finder</span>
+      <h2 data-en="1. Choose a Course" data-bn="১. কোর্স নির্বাচন করুন">1. Choose a Course</h2>
+      <div class="course selected" onclick="pickCourse(this,'IELTS Intensive Batch')">
+        <strong>IELTS Intensive Batch</strong>
+        <span>Speaking, Writing, Mock Tests &amp; Feedback</span>
+      </div>
+      <div class="course" onclick="pickCourse(this,'Spoken English & Fluency')">
+        <strong>Spoken English &amp; Fluency</strong>
+        <span>Confidence, pronunciation &amp; daily practice</span>
+      </div>
+      <div class="course" onclick="pickCourse(this,'Foreign Language Track')">
+        <strong>Foreign Language Track</strong>
+        <span>Beginner to intermediate guided sessions</span>
+      </div>
+      <div class="course" onclick="pickCourse(this,'Full Mock Test Slot')">
+        <strong>Full Mock Test Slot</strong>
+        <span>Exam-day simulation with band estimate</span>
+      </div>
+      <p class="meta">3rd Floor, Sahera Zaman Emporium, Balur Math, Narayanganj 1400 · Call: 01790-313366</p>
+    </section>
+
+    <section class="card">
+      <span class="badge">Anti-Spam Protected Form</span>
+      <h2 data-en="2. Book Free Counseling / Seat" data-bn="২. ফ্রি কাউন্সেলিং বা সিট বুক করুন">2. Book Free Counseling / Seat</h2>
+      <form id="enrollForm" onsubmit="submitEnroll(event)">
+        <div class="hp"><label>Leave empty<input type="text" id="website_url" tabindex="-1" autocomplete="off"></label></div>
+        <label for="courseName" data-en="Selected Track" data-bn="নির্বাচিত কোর্স">Selected Track</label>
+        <input id="courseName" value="IELTS Intensive Batch" readonly>
+        <label for="studentName" data-en="Student Name" data-bn="শিক্ষার্থীর নাম">Student Name</label>
+        <input id="studentName" required placeholder="e.g., Nafisa Rahman">
+        <label for="phone" data-en="Mobile / WhatsApp" data-bn="মোবাইল / হোয়াটসঅ্যাপ">Mobile / WhatsApp</label>
+        <input id="phone" required placeholder="01XXXXXXXXX">
+        <label for="slot" data-en="Preferred Time" data-bn="পছন্দের সময়">Preferred Time</label>
+        <select id="slot">
+          <option>Morning (10:30 AM - 1:00 PM)</option>
+          <option>Afternoon (2:00 PM - 5:00 PM)</option>
+          <option>Evening (5:00 PM - 7:30 PM)</option>
+        </select>
+        <button class="btn" type="submit" data-en="Generate Admission Slip" data-bn="অ্যাডমিশন স্লিপ তৈরি করুন">Generate Admission Slip</button>
+      </form>
+      <div id="resultBox" class="ok"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 data-en="Included When Deployed Live" data-bn="লাইভ করলে যা যুক্ত থাকবে">Included When Deployed Live</h2>
+    <p class="meta">Automatic HTTPS security, Google Sheet student lead sync, instant Telegram/email notification to admission staff, built-in honeypot + optional Cloudflare Turnstile bot protection, and mobile home-screen install support.</p>
+  </section>
+
+  <footer>Interactive preview built for Bhasha Skool (Narayanganj) · No real data is sent in demo mode.</footer>
+</main>
+
+<script>
+const loadedAt = Date.now();
+function pickCourse(el, name){
+  document.querySelectorAll('.course').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('courseName').value = name;
+}
+function setLang(l){
+  document.getElementById('btnEn').classList.toggle('active', l==='en');
+  document.getElementById('btnBn').classList.toggle('active', l==='bn');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+}
+function submitEnroll(e){
+  e.preventDefault();
+  if (document.getElementById('website_url').value) return;
+  if (Date.now() - loadedAt < 1200) return;
+  const code = 'BS-' + Math.floor(1000 + Math.random()*9000);
+  const name = document.getElementById('studentName').value.trim();
+  const track = document.getElementById('courseName').value;
+  const slot = document.getElementById('slot').value;
+  const box = document.getElementById('resultBox');
+  box.style.display = 'block';
+  box.textContent = 'Slip #' + code + ' ready for ' + name + ' (' + track + ', ' + slot + '). In live mode this saves directly to your Google Sheet and alerts the front desk.';
+}
+</script>
+</body>
+</html>
