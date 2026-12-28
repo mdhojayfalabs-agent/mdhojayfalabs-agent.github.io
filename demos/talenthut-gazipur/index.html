@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e3a8a">
+<title>TalentHut Gazipur | Admission & PDF Slip Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "TalentHut Gazipur Branch",
+  "address": {"@type": "PostalAddress", "streetAddress": "Akota Super Market, 3rd Floor, DUET Gate, BIDC Road", "addressLocality": "Gazipur", "postalCode": "1703", "addressCountry": "BD"},
+  "telephone": "+8801611237732",
+  "email": "info@talenthutbd.com"
+}
+</script>
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#1e3a8a;--accent:#f59e0b;--line:#e2e8f0}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:40px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(245,158,11,.2);color:#fde68a;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:580px;margin:0 auto 16px;color:#cbd5e1;font-size:15px}
+  .toggle{display:inline-flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+  .toggle button{border:0;background:transparent;color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+  .toggle button.active{background:#fff;color:#0f172a;font-weight:600}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  .track{border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;cursor:pointer}
+  .track.active{border-color:var(--brand);background:#eff6ff;font-weight:600}
+  .track small{display:block;font-weight:400;color:var(--muted)}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-print{background:#fff;color:var(--brand);border:1px solid var(--brand);margin-top:10px;display:none}
+  .slip{margin-top:12px;padding:14px;background:#f0fdf4;border:1px dashed #22c55e;border-radius:12px;font-size:14px;display:none;color:#14532d}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;font-size:12px;color:#64748b;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill" data-en="Auto PDF Admission Slip Demo" data-bn="অটো PDF অ্যাডমিশন স্লিপ ডেমো">Auto PDF Admission Slip Demo</div>
+  <h1>TalentHut Gazipur</h1>
+  <p data-en="Akota Super Market, DUET Gate, BIDC Road. Instant batch registration with printable seat slip and Google Sheet lead sync." data-bn="একতা সুপার মার্কেট, ডুয়েট গেট, বিআইডিসি রোড। দ্রুত ব্যাচ রেজিস্ট্রেশন ও প্রিন্টযোগ্য সিট স্লিপ।">Akota Super Market, DUET Gate, BIDC Road. Instant batch registration with printable seat slip and Google Sheet lead sync.</p>
+  <div class="toggle">
+    <button id="enBtn" class="active" onclick="lang('en')">English</button>
+    <button id="bnBtn" onclick="lang('bn')">বাংলা</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2 data-en="1. Select Batch" data-bn="১. ব্যাচ নির্বাচন করুন">1. Select Batch</h2>
+      <div class="track active" onclick="pick(this,'IELTS Comprehensive')">IELTS Comprehensive<small>DUET Gate Evening &amp; Weekend Batches</small></div>
+      <div class="track" onclick="pick(this,'Spoken English Foundation')">Spoken English Foundation<small>Daily speaking clubs &amp; fluency labs</small></div>
+      <div class="track" onclick="pick(this,'Kids English Batch')">Kids English Batch<small>Interactive confidence building</small></div>
+      <div class="track" onclick="pick(this,'Full IELTS Mock Test')">Full IELTS Mock Test<small>Exam-day simulation with band score feedback</small></div>
+      <p class="meta">Gazipur Branch Hotline: 01611-237732</p>
+    </section>
+
+    <section class="card">
+      <h2 data-en="2. Reserve Seat &amp; Preview Slip" data-bn="২. সিট বুক ও স্লিপ প্রিভিউ">2. Reserve Seat &amp; Preview Slip</h2>
+      <form onsubmit="submitForm(event)">
+        <div class="hp"><label>Website<input id="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="trackInput">Selected Batch</label>
+        <input id="trackInput" value="IELTS Comprehensive" readonly>
+        <label for="sname">Student Name</label>
+        <input id="sname" required placeholder="e.g., Ashraful Islam">
+        <label for="sphone">Mobile / WhatsApp</label>
+        <input id="sphone" required placeholder="01XXXXXXXXX">
+        <label for="shift">Preferred Shift</label>
+        <select id="shift">
+          <option>Morning (10:00 AM - 12:30 PM)</option>
+          <option>Afternoon (3:00 PM - 5:30 PM)</option>
+          <option>Evening (6:00 PM - 8:00 PM)</option>
+        </select>
+        <button class="btn" type="submit">Generate Printable Slip</button>
+      </form>
+      <div id="slipBox" class="slip"></div>
+      <button id="printBtn" class="btn btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+      <p class="meta">Includes hidden honeypot anti-spam. Connects to Google Sheets + auto PDF email receipt when live.</p>
+    </section>
+  </div>
+  <footer>Interactive demo built for TalentHut Gazipur Branch · Preview mode only.</footer>
+</main>
+
+<script>
+const t0 = Date.now();
+function pick(el, val){
+  document.querySelectorAll('.track').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('trackInput').value = val;
+}
+function lang(l){
+  document.getElementById('enBtn').classList.toggle('active', l==='en');
+  document.getElementById('bnBtn').classList.toggle('active', l==='bn');
+  document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.getAttribute('data-' + l));
+}
+function submitForm(e){
+  e.preventDefault();
+  if (document.getElementById('website_url').value || Date.now() - t0 < 1200) return;
+  const id = 'TH-' + Math.floor(1000 + Math.random()*9000);
+  const name = document.getElementById('sname').value.trim();
+  const track = document.getElementById('trackInput').value;
+  const shift = document.getElementById('shift').value;
+  const box = document.getElementById('slipBox');
+  box.style.display = 'block';
+  box.textContent = 'Admission Slip #' + id + ' | ' + name + ' | ' + track + ' | ' + shift + '. Live version auto-generates a branded PDF in Drive and notifies your Gazipur desk.';
+  document.getElementById('printBtn').style.display = 'block';
+}
+</script>
+</body>
+</html>

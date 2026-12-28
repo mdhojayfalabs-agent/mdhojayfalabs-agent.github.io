@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#065f46">
+<title>Educare English Learning Academy | Admission & Seminar Slip Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Educare English Learning Academy",
+  "address": {"@type": "PostalAddress", "streetAddress": "Salam Mansion, Joydebpur Bus Stand", "addressLocality": "Gazipur", "postalCode": "1700", "addressCountry": "BD"},
+  "telephone": "+8801975598780",
+  "email": "query.educare@gmail.com"
+}
+</script>
+<style>
+  :root{--bg:#f0fdf4;--card:#fff;--ink:#064e3b;--muted:#475569;--brand:#047857;--line:#bbf7d0}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:#0f172a;line-height:1.55}
+  .hero{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;padding:40px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:27px;margin-bottom:8px}
+  .hero p{max-width:580px;margin:0 auto;color:#d1fae5;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(4,120,87,.05)}
+  h2{font-size:18px;margin-bottom:10px;color:#065f46}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-print{background:#fff;color:var(--brand);border:1px solid var(--brand);margin-top:10px;display:none}
+  .ok{margin-top:12px;padding:12px;background:#ecfdf5;border:1px dashed #10b981;border-radius:10px;font-size:14px;color:#065f46;display:none}
+  .list{list-style:none;margin-top:8px}
+  .list li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font-size:14px;background:#f8fafc}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;font-size:12px;color:#64748b;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">Free Seminar &amp; IELTS Slip Prototype</div>
+  <h1>Educare English Learning Academy</h1>
+  <p>Salam Mansion, Joydebpur Bus Stand, Gazipur 1700. One-step IELTS counseling, free seminar pass, and printable admission slip.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Popular Programs</h2>
+      <ul class="list">
+        <li><strong>IELTS &amp; Mock Test Track</strong> · Band evaluation &amp; speaking feedback</li>
+        <li><strong>Spoken English &amp; Phonetics</strong> · Daily fluency sessions</li>
+        <li><strong>Study Abroad (UK / Europe)</strong> · Free seminar &amp; admission guidance</li>
+        <li><strong>Academic Writing &amp; Career Prep</strong> · Interview &amp; viva readiness</li>
+      </ul>
+      <p class="meta">Open Daily 10 AM to 7 PM · Hotline: +880 1975-598780</p>
+    </section>
+
+    <section class="card">
+      <h2>Book Free Seminar / Counseling Pass</h2>
+      <form onsubmit="bookPass(event)">
+        <div class="hp"><label>Website<input id="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="ename">Student Name</label>
+        <input id="ename" required placeholder="e.g., Sadia Afrin">
+        <label for="ephone">Phone / WhatsApp</label>
+        <input id="ephone" required placeholder="01XXXXXXXXX">
+        <label for="eprogram">Interest</label>
+        <select id="eprogram">
+          <option>Free IELTS Seminar</option>
+          <option>Spoken English Batch</option>
+          <option>IELTS Full Mock Test</option>
+          <option>UK / Europe Study Counseling</option>
+        </select>
+        <button class="btn" type="submit">Create Seminar Pass</button>
+      </form>
+      <div id="eok" class="ok"></div>
+      <button id="eprint" class="btn btn-print" type="button" onclick="window.print()">Print / Save Pass PDF</button>
+      <p class="meta">Anti-spam honeypot built in. Ready to sync directly to Google Sheets + auto PDF receipt email.</p>
+    </section>
+  </div>
+  <footer>Interactive preview built for Educare English Learning Academy (Gazipur) · Demo mode only.</footer>
+</main>
+
+<script>
+const t0 = Date.now();
+function bookPass(e){
+  e.preventDefault();
+  if (document.getElementById('website_url').value || Date.now() - t0 < 1200) return;
+  const pass = 'ED-' + Math.floor(1000 + Math.random()*9000);
+  const name = document.getElementById('ename').value.trim();
+  const prog = document.getElementById('eprogram').value;
+  const box = document.getElementById('eok');
+  box.style.display = 'block';
+  box.textContent = 'Pass #' + pass + ' ready for ' + name + ' (' + prog + '). In live mode this saves to Google Sheets and sends a branded PDF slip automatically.';
+  document.getElementById('eprint').style.display = 'block';
+}
+</script>
+</body>
+</html>
