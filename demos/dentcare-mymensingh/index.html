@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>DentCare Mymensingh | WhatsApp Serial &amp; PDF Receipt Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "DentCare Dental Clinic",
+  "address": {"@type": "PostalAddress", "streetAddress": "Somota Hospital, 336 Charpara Rd", "addressLocality": "Mymensingh", "postalCode": "2200", "addressCountry": "BD"},
+  "telephone": "+8801511505010",
+  "email": "info@dentcare.com.bd"
+}
+</script>
+<style>
+  :root{--bg:#f0fdfa;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#0f766e;--wa:#16a34a;--line:#99f6e4}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#134e4a,#0f766e);color:#fff;padding:40px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:560px;margin:0 auto;color:#ccfbf1;font-size:15px}
+  .wrap{max-width:940px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(15,118,110,.06)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-wa{display:none;width:100%;margin-top:10px;background:var(--wa);color:#fff;text-decoration:none;text-align:center;padding:12px;border-radius:10px;font-weight:600}
+  .btn-print{display:none;width:100%;margin-top:8px;background:#fff;color:var(--brand);border:1px solid var(--brand);padding:10px;border-radius:10px;font-weight:600;cursor:pointer}
+  .slip{display:none;margin-top:12px;padding:12px;background:#ecfdf5;border:1px dashed #10b981;border-radius:10px;font-size:14px;color:#065f46}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;font-size:12px;color:#64748b;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">WhatsApp Confirmation + PDF Slip Demo</div>
+  <h1>DentCare Dental Clinic</h1>
+  <p>Charpara Mor, Mymensingh. One-tap patient serial slip with pre-filled WhatsApp confirmation and printable receipt.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Chamber Summary</h2>
+      <p class="meta"><strong>Location:</strong> Somota Hospital &amp; Diagnostic, 336 Charpara Rd, Mymensingh 2200</p>
+      <p class="meta"><strong>Hours:</strong> Sat to Thu, 10:00 AM to 10:00 PM (Friday on call)</p>
+      <p class="meta"><strong>Hotline / WhatsApp:</strong> 01511-505010</p>
+      <p class="meta">This add-on preview sits smoothly alongside your existing site so patients get instant WhatsApp serial confirmation without extra apps.</p>
+    </section>
+
+    <section class="card">
+      <h2>Generate Serial &amp; Send via WhatsApp</h2>
+      <form onsubmit="makeSlip(event)">
+        <div class="hp"><label>Website<input id="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="pname">Patient Name</label>
+        <input id="pname" required placeholder="e.g., Tanvir Ahmed">
+        <label for="pphone">Phone Number</label>
+        <input id="pphone" required placeholder="01XXXXXXXXX">
+        <label for="service">Service</label>
+        <select id="service">
+          <option>Dental Check-up &amp; Scaling</option>
+          <option>Root Canal Treatment</option>
+          <option>Braces &amp; Orthodontics</option>
+          <option>Children's Dentistry</option>
+          <option>Tooth Extraction / Surgery</option>
+        </select>
+        <button class="btn" type="submit">Create Serial Slip</button>
+      </form>
+      <div id="slip" class="slip"></div>
+      <a id="waLink" class="btn-wa" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+      <button id="printBtn" class="btn-print" type="button" onclick="window.print()">Print / Save PDF Receipt</button>
+    </section>
+  </div>
+  <footer>Add-on preview built for DentCare Dental Clinic, Mymensingh · Demo mode only.</footer>
+</main>
+
+<script>
+const t0 = Date.now();
+function makeSlip(e){
+  e.preventDefault();
+  if (document.getElementById('website_url').value || Date.now() - t0 < 1200) return;
+  const serial = 'DC-' + Math.floor(100 + Math.random()*900);
+  const name = document.getElementById('pname').value.trim();
+  const phone = document.getElementById('pphone').value.trim();
+  const srv = document.getElementById('service').value;
+  const slip = document.getElementById('slip');
+  slip.style.display = 'block';
+  slip.textContent = 'Serial #' + serial + ' | ' + name + ' (' + phone + ') | ' + srv + '. Tap below to send pre-filled confirmation to DentCare WhatsApp.';
+  const msg = encodeURIComponent('Assalamu Alaikum DentCare, Serial #' + serial + ' for ' + name + ' (' + phone + '), Service: ' + srv + '. Please confirm slot.');
+  const wa = document.getElementById('waLink');
+  wa.href = 'https://wa.me/8801511505010?text=' + msg;
+  wa.style.display = 'block';
+  document.getElementById('printBtn').style.display = 'block';
+}
+</script>
+</body>
+</html>

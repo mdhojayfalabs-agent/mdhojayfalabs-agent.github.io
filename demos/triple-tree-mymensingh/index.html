@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c2d12">
+<title>Triple Tree Mymensingh | Party Hall &amp; Loyalty Stamp Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Triple Tree Cafe And Restaurant",
+  "address": {"@type": "PostalAddress", "streetAddress": "24 Garden City, Notun Bazar", "addressLocality": "Mymensingh", "postalCode": "2200", "addressCountry": "BD"},
+  "telephone": "+8801339432180",
+  "email": "info@tripletreerestaurant.com"
+}
+</script>
+<style>
+  :root{--bg:#fff7ed;--card:#fff;--ink:#431407;--muted:#57534e;--brand:#9a3412;--wa:#16a34a;--line:#fed7aa}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:#1c1917;line-height:1.55}
+  .hero{background:linear-gradient(135deg,#431407,#9a3412);color:#fff;padding:40px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:560px;margin:0 auto;color:#ffedd5;font-size:15px}
+  .wrap{max-width:940px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(154,52,18,.06)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  .stamps{display:flex;gap:8px;margin:12px 0}
+  .stamp{width:40px;height:40px;border-radius:50%;border:2px dashed #fdba74;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#9a3412}
+  .stamp.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:12px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-wa{display:none;width:100%;margin-top:10px;background:var(--wa);color:#fff;text-decoration:none;text-align:center;padding:12px;border-radius:10px;font-weight:600}
+  .ok{display:none;margin-top:12px;padding:12px;background:#fef3c7;border:1px dashed #d97706;border-radius:10px;font-size:14px;color:#78350f}
+  .meta{font-size:13px;color:var(--muted);margin-top:8px}
+  footer{text-align:center;font-size:12px;color:#78716c;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">Party Hall &amp; QR Loyalty Add-on Demo</div>
+  <h1>Triple Tree Cafe &amp; Restaurant</h1>
+  <p>24 Garden City, Notun Bazar, Mymensingh. Complementing your live ordering site with a zero-app repeat-visit stamp card and WhatsApp event booking.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Zero-App Visit Stamp Card</h2>
+      <p class="meta">Guests scan a table QR and keep 5 visits on their phone (no app download). 5th visit unlocks a complimentary dessert or drink.</p>
+      <div class="stamps" id="stamps">
+        <div class="stamp">1</div><div class="stamp">2</div><div class="stamp">3</div><div class="stamp">4</div><div class="stamp">5</div>
+      </div>
+      <button class="btn" type="button" onclick="addStamp()">Simulate Visit Stamp</button>
+      <p class="meta" id="stampMsg">0 of 5 stamps collected.</p>
+    </section>
+
+    <section class="card">
+      <h2>Reserve Party Hall / Group Table</h2>
+      <form onsubmit="holdEvent(event)">
+        <div class="hp"><label>Website<input id="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="gname">Host Name</label>
+        <input id="gname" required placeholder="e.g., Nusrat Jahan">
+        <label for="gcount">Guests</label>
+        <select id="gcount">
+          <option>Family Table (6 to 10 guests)</option>
+          <option>Birthday / Gathering (20 to 40 guests)</option>
+          <option>Reception / Office Event (50+ guests)</option>
+        </select>
+        <label for="gdate">Preferred Date</label>
+        <input id="gdate" type="date" required>
+        <button class="btn" type="submit">Preview Event Hold</button>
+      </form>
+      <div id="eok" class="ok"></div>
+      <a id="ewa" class="btn-wa" target="_blank" rel="noopener">Send Event Request on WhatsApp</a>
+    </section>
+  </div>
+  <footer>Add-on preview built for Triple Tree Cafe &amp; Restaurant, Mymensingh · Demo mode only.</footer>
+</main>
+
+<script>
+const t0 = Date.now();
+let count = 0;
+function addStamp(){
+  count = count >= 5 ? 0 : count + 1;
+  document.querySelectorAll('.stamp').forEach((el, idx) => el.classList.toggle('on', idx < count));
+  document.getElementById('stampMsg').textContent = count === 5 ? '5 of 5 collected! Free reward unlocked.' : count + ' of 5 stamps collected.';
+}
+function holdEvent(e){
+  e.preventDefault();
+  if (document.getElementById('website_url').value || Date.now() - t0 < 1200) return;
+  const host = document.getElementById('gname').value.trim();
+  const guests = document.getElementById('gcount').value;
+  const dt = document.getElementById('gdate').value;
+  const box = document.getElementById('eok');
+  box.style.display = 'block';
+  box.textContent = 'Event hold preview for ' + host + ' (' + guests + ') on ' + dt + '. Tap below to confirm directly via WhatsApp.';
+  const msg = encodeURIComponent('Assalamu Alaikum Triple Tree, event inquiry from ' + host + ' for ' + guests + ' on ' + dt + '.');
+  const wa = document.getElementById('ewa');
+  wa.href = 'https://wa.me/8801339432180?text=' + msg;
+  wa.style.display = 'block';
+}
+</script>
+</body>
+</html>
