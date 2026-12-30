@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>Cafe Green Valley Rangpur | Clean Hotel &amp; Party Center Demo</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  "name": "Cafe Green Valley Hotel & Restaurant",
+  "address": {"@type": "PostalAddress", "streetAddress": "Deodoba Dangirpara, Boro Bari Rd, Bus Terminal", "addressLocality": "Rangpur", "postalCode": "5400", "addressCountry": "BD"},
+  "telephone": "+8801911300009",
+  "email": "cafegreenvalleys@gmail.com"
+}
+</script>
+<style>
+  :root{--bg:#f0fdf4;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#15803d;--wa:#16a34a;--line:#bbf7d0}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#052e16,#15803d);color:#fff;padding:42px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:580px;margin:0 auto;color:#dcfce7;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(21,128,61,.06)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  .room{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer}
+  .room.active{border-color:var(--brand);background:#ecfdf5;font-weight:600}
+  .room small{display:block;font-weight:400;color:var(--muted)}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-wa{display:none;width:100%;margin-top:10px;background:var(--wa);color:#fff;text-decoration:none;text-align:center;padding:12px;border-radius:10px;font-weight:600}
+  .btn-print{display:none;width:100%;margin-top:8px;background:#fff;color:var(--brand);border:1px solid var(--brand);padding:10px;border-radius:10px;font-weight:600;cursor:pointer}
+  .slip{display:none;margin-top:12px;padding:12px;background:#ecfdf5;border:1px dashed #10b981;border-radius:10px;font-size:14px;color:#065f46}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;font-size:12px;color:#64748b;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">Clean Mobile Redesign Preview</div>
+  <h1>Cafe Green Valley Hotel &amp; Cafe</h1>
+  <p>Boro Bari Road, Rangpur Bus Terminal. Fast HTTPS room &amp; party center booking with real copy, clean guest selectors, WhatsApp confirmation, and printable PDF slip.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Choose Room or Space</h2>
+      <div class="room active" onclick="pick(this,'Regular Deluxe Room (3,499 BDT/night)')">Regular Deluxe Room · 3,499 BDT<small>Queen bed, AC, LED TV, Wi-Fi, complimentary breakfast</small></div>
+      <div class="room" onclick="pick(this,'Executive Suite (4,000 BDT/night)')">Executive Suite · 4,000 BDT<small>Spacious family setup, 24h desk service, free Wi-Fi</small></div>
+      <div class="room" onclick="pick(this,'Party Center / Candlelight Dinner')">Party Center &amp; Dining<small>Family events, birthdays, baby playground access</small></div>
+      <p class="meta">Open 24 Hours · Hotline / WhatsApp: 01911-300009</p>
+    </section>
+
+    <section class="card">
+      <h2>Reserve &amp; Confirm on WhatsApp</h2>
+      <form onsubmit="bookRoom(event)">
+        <div class="hp"><label>Website<input id="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="rtype">Selected Option</label>
+        <input id="rtype" value="Regular Deluxe Room (3,499 BDT/night)" readonly>
+        <label for="gname">Guest Name</label>
+        <input id="gname" required placeholder="e.g., Mahbubul Haque">
+        <div class="row2">
+          <div>
+            <label for="adults">Adults</label>
+            <select id="adults"><option>1 Adult</option><option selected>2 Adults</option><option>3 Adults</option><option>4+ Adults</option></select>
+          </div>
+          <div>
+            <label for="children">Children</label>
+            <select id="children"><option selected>0 Children</option><option>1 Child</option><option>2 Children</option></select>
+          </div>
+        </div>
+        <label for="checkin">Check-in / Event Date</label>
+        <input id="checkin" type="date" required>
+        <button class="btn" type="submit">Generate Booking Slip</button>
+      </form>
+      <div id="slip" class="slip"></div>
+      <a id="waLink" class="btn-wa" target="_blank" rel="noopener">Confirm Booking on WhatsApp</a>
+      <button id="printBtn" class="btn-print" type="button" onclick="window.print()">Print / Save PDF Slip</button>
+    </section>
+  </div>
+  <footer>Clean HTTPS redesign prototype built for Cafe Green Valley, Rangpur · Demo mode only.</footer>
+</main>
+
+<script>
+const t0 = Date.now();
+function pick(el, val){
+  document.querySelectorAll('.room').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('rtype').value = val;
+}
+function bookRoom(e){
+  e.preventDefault();
+  if (document.getElementById('website_url').value || Date.now() - t0 < 1200) return;
+  const code = 'CGV-' + Math.floor(1000 + Math.random()*9000);
+  const name = document.getElementById('gname').value.trim();
+  const rtype = document.getElementById('rtype').value;
+  const adults = document.getElementById('adults').value;
+  const kids = document.getElementById('children').value;
+  const dt = document.getElementById('checkin').value;
+  const box = document.getElementById('slip');
+  box.style.display = 'block';
+  box.textContent = 'Slip #' + code + ' | ' + name + ' | ' + rtype + ' | ' + adults + ', ' + kids + ' | Date: ' + dt + '.';
+  const msg = encodeURIComponent('Assalamu Alaikum Cafe Green Valley, Booking Slip #' + code + ' for ' + name + ' (' + rtype + ', ' + adults + ', ' + kids + ') on ' + dt + '.');
+  const wa = document.getElementById('waLink');
+  wa.href = 'https://wa.me/8801911300009?text=' + msg;
+  wa.style.display = 'block';
+  document.getElementById('printBtn').style.display = 'block';
+}
+</script>
+</body>
+</html>
