@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9a3412">
+<title>Palongki Restaurant Kolatoli | QR Loyalty &amp; Table Booking Preview</title>
+<style>
+  :root{--bg:#fff7ed;--card:#fff;--ink:#1c1917;--muted:#57534e;--brand:#c2410c;--wa:#16a34a;--line:#fed7aa}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#7c2d12,#c2410c);color:#fff;padding:42px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:580px;margin:0 auto;color:#ffedd5;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(194,65,12,.06)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+  .st{height:44px;border-radius:10px;border:1px dashed var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--brand)}
+  .st.on{background:var(--brand);color:#fff;border-style:solid}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #d6d3d1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:12px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-wa,.btn-ics{display:none;width:100%;margin-top:8px;text-decoration:none;text-align:center;padding:10px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer}
+  .btn-wa{background:var(--wa);color:#fff;border:0}
+  .btn-ics{background:#0284c7;color:#fff;border:0}
+  .slip{display:none;margin-top:12px;padding:12px;background:#ecfdf5;border:1px dashed #10b981;border-radius:10px;font-size:14px;color:#065f46}
+  footer{text-align:center;font-size:12px;color:#78716c;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">QR Table Loyalty &amp; Group Booking Preview</div>
+  <h1>Palongki Restaurant (Kolatoli &amp; Inani)</h1>
+  <p>Authentic Bangla &amp; seafood dining. Companion QR repeat-guest stamp card plus instant WhatsApp table/group reservation for tourists and corporate groups.</p>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Demo QR Loyalty Stamp Card</h2>
+      <p style="font-size:14px;color:var(--muted)">Guests collect 5 visits across Kolatoli or Inani branch for a complimentary signature dessert or platter discount.</p>
+      <div class="stamps" id="stamps"></div>
+      <button class="btn" type="button" onclick="addStamp()">Simulate Visit Stamp (+1)</button>
+    </section>
+    <section class="card">
+      <h2>Book Table or Group Event</h2>
+      <form onsubmit="book(event)">
+        <div class="hp"><label>Website<input id="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="br">Branch</label><select id="br"><option>Kolatoli (Dolphin Circle)</option><option>Inani Beach (Marine Drive)</option></select>
+        <label for="nm">Guest Name</label><input id="nm" required placeholder="e.g., Farhana Islam">
+        <label for="dt">Date</label><input id="dt" type="date" required>
+        <label for="px">Guests</label><select id="px"><option>2–4 Guests</option><option>6–10 Family Group</option><option>15+ Corporate Event</option></select>
+        <button class="btn" type="submit">Generate Table Pass</button>
+      </form>
+      <div id="slip" class="slip"></div>
+      <a id="wa" class="btn-wa" target="_blank" rel="noopener">Send Reservation on WhatsApp</a>
+      <button id="ics" class="btn-ics" type="button" onclick="dlIcs()">Add to Calendar (.ics)</button>
+    </section>
+  </div>
+  <footer>Companion prototype built for Palongki Restaurant, Cox's Bazar · Demo mode only.</footer>
+</main>
+<script>
+const t0=Date.now();let count=2,last={};
+function draw(){const el=document.getElementById('stamps');el.innerHTML='';for(let i=1;i<=5;i++){const d=document.createElement('div');d.className='st'+(i<=count?' on':'');d.textContent=i<=count?'✓':i;el.appendChild(d);}}
+function addStamp(){count=count>=5?1:count+1;draw();}draw();
+function book(e){
+  e.preventDefault();if(document.getElementById('hp').value||Date.now()-t0<1200)return;
+  const code='PLK-'+Math.floor(1000+Math.random()*9000),br=document.getElementById('br').value,nm=document.getElementById('nm').value.trim(),dt=document.getElementById('dt').value,px=document.getElementById('px').value;
+  last={code,br,nm,dt,px};
+  const s=document.getElementById('slip');s.style.display='block';s.textContent='Pass #'+code+' | '+nm+' | '+br+' | '+px+' | '+dt+'.';
+  const wa=document.getElementById('wa');wa.href='https://wa.me/8801766668432?text='+encodeURIComponent('Assalamu Alaikum Palongki, Table Pass #'+code+' for '+nm+' ('+br+', '+px+') on '+dt+'.');
+  wa.style.display='block';document.getElementById('ics').style.display='block';
+}
+function dlIcs(){
+  const d=last.dt.replace(/-/g,'');
+  const txt='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Palongki//Table//EN\r\nBEGIN:VEVENT\r\nUID:'+last.code+'@palongki\r\nSUMMARY:Palongki Table: '+last.br+'\r\nDTSTART;VALUE=DATE:'+d+'\r\nDTEND;VALUE=DATE:'+d+'\r\nDESCRIPTION:Pass #'+last.code+' for '+last.nm+' ('+last.px+')\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='palongki-'+last.code+'.ics';a.click();
+}
+</script>
+</body>
+</html>
