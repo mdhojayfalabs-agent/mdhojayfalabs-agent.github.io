@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#047857">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jashore IT Park Hotel & Resort | HTTPS Booking Preview">
+<meta property="og:description" content="Direct lake-view room & corporate booking slip with WhatsApp, .ics & PDF receipt.">
+<meta property="og:url" content="https://mdhojayfalabs-agent.github.io/demos/jashore-it-park-hotel/">
+<title>Jashore IT Park Hotel &amp; Resort | HTTPS Booking Preview</title>
+<style>
+  :root{--bg:#ecfdf5;--card:#fff;--ink:#064e3b;--muted:#475569;--brand:#047857;--wa:#16a34a;--line:#a7f3d0}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;padding:42px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:560px;margin:0 auto;color:#d1fae5;font-size:15px}
+  .wrap{max-width:940px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(4,120,87,.06)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-wa,.btn-ics,.btn-print{display:none;width:100%;margin-top:8px;text-decoration:none;text-align:center;padding:10px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer}
+  .btn-wa{background:var(--wa);color:#fff;border:0}
+  .btn-ics{background:#0284c7;color:#fff;border:0}
+  .btn-print{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .slip{display:none;margin-top:12px;padding:12px;background:#ecfdf5;border:1px dashed #10b981;border-radius:10px;font-size:14px;color:#065f46}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;font-size:12px;color:#64748b;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">Fast HTTPS Direct Stay Preview</div>
+  <h1>Jashore IT Park Hotel &amp; Resort</h1>
+  <p>Nazir Shankarpur Rd, Jashore. Secure mobile reservation slip with WhatsApp handoff, Add-to-Calendar (.ics) invite, and printable PDF receipt.</p>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Resort Highlights</h2>
+      <p style="font-size:14px;color:var(--muted)">• 414+ Google reviews (4.1/5)<br>• Lake-view Family &amp; Twin rooms (350 sq ft)<br>• Continental breakfast, free parking &amp; fast Wi-Fi<br>• 24-hour front desk &amp; connecting rooms</p>
+      <p class="meta">Hotline / WhatsApp: 01896-141516</p>
+    </section>
+    <section class="card">
+      <h2>Instant Booking Slip</h2>
+      <form onsubmit="go(event)">
+        <div class="hp"><label>Website<input id="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="rm">Room Type</label><select id="rm"><option>Lake View Family Single (1 Queen)</option><option>Lake View Double/Twin (2 Twin)</option><option>Corporate / Event Inquiry</option></select>
+        <label for="nm">Guest Name</label><input id="nm" required placeholder="e.g., Tanvir Hossain">
+        <label for="dt">Check-in Date</label><input id="dt" type="date" required>
+        <label for="nt">Nights</label><select id="nt"><option>1 Night</option><option>2 Nights</option><option>3+ Nights</option></select>
+        <button class="btn" type="submit">Generate Stay Slip</button>
+      </form>
+      <div id="slip" class="slip"></div>
+      <a id="wa" class="btn-wa" target="_blank" rel="noopener">Confirm Stay on WhatsApp</a>
+      <button id="ics" class="btn-ics" type="button" onclick="dlIcs()">Add to Calendar (.ics)</button>
+      <button id="pr" class="btn-print" type="button" onclick="window.print()">Print / Save PDF Slip</button>
+    </section>
+  </div>
+  <footer>Companion prototype built for Jashore IT Park Hotel &amp; Resort · Demo mode only.</footer>
+</main>
+<script>
+const t0=Date.now();let last={};
+function go(e){
+  e.preventDefault();if(document.getElementById('hp').value||Date.now()-t0<1200)return;
+  const code='JIP-'+Math.floor(1000+Math.random()*9000),rm=document.getElementById('rm').value,nm=document.getElementById('nm').value.trim(),dt=document.getElementById('dt').value,nt=document.getElementById('nt').value;
+  last={code,rm,nm,dt,nt};
+  const s=document.getElementById('slip');s.style.display='block';s.textContent='Slip #'+code+' | '+nm+' | '+rm+' | '+nt+' from '+dt+'.';
+  const wa=document.getElementById('wa');wa.href='https://wa.me/8801896141516?text='+encodeURIComponent('Assalamu Alaikum Jashore IT Park Hotel, Stay Slip #'+code+' for '+nm+' ('+rm+', '+nt+') starting '+dt+'.');
+  wa.style.display='block';document.getElementById('ics').style.display='block';document.getElementById('pr').style.display='block';
+}
+function dlIcs(){
+  const d=last.dt.replace(/-/g,'');
+  const txt='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//JashoreITPark//Stay//EN\r\nBEGIN:VEVENT\r\nUID:'+last.code+'@jashoreitpark\r\nSUMMARY:Jashore IT Park Hotel: '+last.rm+'\r\nDTSTART;VALUE=DATE:'+d+'\r\nDTEND;VALUE=DATE:'+d+'\r\nLOCATION:Nazir Shankarpur Rd, Jashore\r\nDESCRIPTION:Slip #'+last.code+' for '+last.nm+' ('+last.nt+')\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='jashore-it-park-'+last.code+'.ics';a.click();
+}
+</script>
+</body>
+</html>
