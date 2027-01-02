@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#78350f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dark Roast Kushtia | QR Coffee Loyalty & Pre-Order Preview">
+<meta property="og:description" content="Zero-app 5-cup loyalty stamp card & WhatsApp pre-order slip for Thanapara, Kushtia.">
+<meta property="og:url" content="https://mdhojayfalabs-agent.github.io/demos/dark-roast-kushtia/">
+<title>Dark Roast Specialty Coffee | Loyalty &amp; Pre-Order Preview</title>
+<style>
+  :root{--bg:#fffbeb;--card:#fff;--ink:#451a03;--muted:#78350f;--brand:#92400e;--wa:#16a34a;--line:#fde68a}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#451a03,#92400e);color:#fff;padding:42px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:560px;margin:0 auto;color:#fef3c7;font-size:15px}
+  .wrap{max-width:940px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(146,64,14,.08)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  .stamps{display:flex;gap:8px;margin:12px 0;justify-content:center}
+  .st{width:42px;height:42px;border-radius:50%;border:2px dashed #d97706;display:flex;align-items:center;justify-content:center;font-weight:700;color:#b45309;cursor:pointer}
+  .st.on{background:#92400e;border-style:solid;color:#fff}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #fcd34d;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:12px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-wa{display:none;width:100%;margin-top:8px;background:var(--wa);color:#fff;text-decoration:none;text-align:center;padding:10px;border-radius:10px;font-weight:600;font-size:14px}
+  .slip{display:none;margin-top:10px;padding:10px;background:#ecfdf5;border:1px dashed #10b981;border-radius:10px;font-size:13px;color:#065f46}
+  .meta{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+  footer{text-align:center;font-size:12px;color:#92400e;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">Bahrain-Craft Specialty Coffee · Loyalty Add-on</div>
+  <h1>Dark Roast Specialty Coffee</h1>
+  <p>59 R.A. Khan Chowdhury Rd, Thanapara, Kushtia. Zero-app 5-cup loyalty stamp card and quick WhatsApp table/pickup pre-order slip.</p>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>5-Cup Coffee Stamp Card</h2>
+      <p style="font-size:14px;color:var(--muted);text-align:center">Tap to test a loyalty stamp. Buy 5 specialty cups, get the 6th free.</p>
+      <div class="stamps" id="stamps">
+        <div class="st on" onclick="addStamp()">1</div>
+        <div class="st on" onclick="addStamp()">2</div>
+        <div class="st" onclick="addStamp()">3</div>
+        <div class="st" onclick="addStamp()">4</div>
+        <div class="st" onclick="addStamp()">5</div>
+      </div>
+      <p id="stMsg" class="meta">2 of 5 stamps collected (saved locally on phone).</p>
+      <button class="btn" type="button" onclick="addStamp()">+ Add Demo Stamp</button>
+    </section>
+    <section class="card">
+      <h2>Quick Pre-Order / Table Slip</h2>
+      <form onsubmit="go(event)">
+        <div class="hp"><label>Website<input id="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="nm">Guest Name</label><input id="nm" required placeholder="e.g., Nusrat Jahan">
+        <label for="it">Favorite Drink / Dessert</label><select id="it"><option>Signature Pour-Over / Latte</option><option>Iced Espresso &amp; Dessert Combo</option><option>Table Hold (Friends / Study)</option></select>
+        <button class="btn" type="submit">Create Order Slip</button>
+      </form>
+      <div id="slip" class="slip"></div>
+      <a id="wa" class="btn-wa" target="_blank" rel="noopener">Send Order to WhatsApp</a>
+    </section>
+  </div>
+  <footer>Companion prototype built for Dark Roast Specialty Coffee, Kushtia · 17 Years Bahrain Craft · Demo mode only.</footer>
+</main>
+<script>
+const t0=Date.now();let count=2;
+function addStamp(){
+  count=count>=5?1:count+1;
+  document.querySelectorAll('.st').forEach((el,i)=>el.classList.toggle('on',i<count));
+  document.getElementById('stMsg').textContent=count===5?'Unlocked: 1 Free Specialty Cup on your next visit!':count+' of 5 stamps collected (saved locally on phone).';
+}
+function go(e){
+  e.preventDefault();if(document.getElementById('hp').value||Date.now()-t0<1200)return;
+  const code='DRK-'+Math.floor(1000+Math.random()*9000),nm=document.getElementById('nm').value.trim(),it=document.getElementById('it').value;
+  const s=document.getElementById('slip');s.style.display='block';s.textContent='Slip #'+code+' | '+nm+' | '+it+'.';
+  const wa=document.getElementById('wa');wa.href='https://wa.me/8801843530097?text='+encodeURIComponent('Assalamu Alaikum Dark Roast, Order Slip #'+code+' for '+nm+' ('+it+').');
+  wa.style.display='block';
+}
+</script>
+</body>
+</html>

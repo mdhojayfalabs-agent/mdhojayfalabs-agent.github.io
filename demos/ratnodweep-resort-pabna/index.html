@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15803d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ratnodweep Resort Pabna | Clean HTTPS Booking Preview">
+<meta property="og:description" content="Direct resort reservation slip with zero math-captcha friction, WhatsApp & .ics invite.">
+<meta property="og:url" content="https://mdhojayfalabs-agent.github.io/demos/ratnodweep-resort-pabna/">
+<title>Ratnodweep Resort Pabna | HTTPS Direct Booking Preview</title>
+<style>
+  :root{--bg:#f0fdf4;--card:#fff;--ink:#14532d;--muted:#475569;--brand:#15803d;--wa:#16a34a;--line:#bbf7d0}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  .hero{background:linear-gradient(135deg,#14532d,#15803d);color:#fff;padding:42px 20px;text-align:center}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
+  h1{font-size:28px;margin-bottom:8px}
+  .hero p{max-width:560px;margin:0 auto;color:#dcfce7;font-size:15px}
+  .wrap{max-width:940px;margin:0 auto;padding:24px 16px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(21,128,61,.06)}
+  h2{font-size:18px;margin-bottom:10px;color:var(--brand)}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .btn{width:100%;margin-top:14px;background:var(--brand);color:#fff;border:0;padding:12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn-wa,.btn-ics,.btn-print{display:none;width:100%;margin-top:8px;text-decoration:none;text-align:center;padding:10px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer}
+  .btn-wa{background:var(--wa);color:#fff;border:0}
+  .btn-ics{background:#0284c7;color:#fff;border:0}
+  .btn-print{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .slip{display:none;margin-top:12px;padding:12px;background:#ecfdf5;border:1px dashed #10b981;border-radius:10px;font-size:14px;color:#065f46}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;font-size:12px;color:#64748b;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="pill">No Math-Captcha · Instant Mobile Booking Preview</div>
+  <h1>Ratnodweep Resort, Pabna</h1>
+  <p>Dhaka-Pabna Highway, Jalalpur, Pabna. Clean HTTPS reservation slip with silent bot protection, WhatsApp confirmation, .ics reminder, and printable PDF slip.</p>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Resort Highlights</h2>
+      <p style="font-size:14px;color:var(--muted)">• 1,800+ Google reviews (4.2/5)<br>• 46 rooms, pool, gym &amp; 2 restaurants<br>• Ideal for corporate retreats &amp; family stays<br>• Built with silent honeypot spam protection (replaces manual math captchas)</p>
+      <p class="meta">Hotline / WhatsApp: 01730-318953</p>
+    </section>
+    <section class="card">
+      <h2>Direct Reservation Slip</h2>
+      <form onsubmit="go(event)">
+        <div class="hp"><label>Website<input id="hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label for="rm">Stay / Package</label><select id="rm"><option>Deluxe Room Stay</option><option>Family Pool Package</option><option>Corporate / Event Retreat</option></select>
+        <label for="nm">Guest Name</label><input id="nm" required placeholder="e.g., Farhan Islam">
+        <label for="dt">Check-in Date</label><input id="dt" type="date" required>
+        <label for="nt">Nights</label><select id="nt"><option>1 Night</option><option>2 Nights</option><option>Day-Long Event</option></select>
+        <button class="btn" type="submit">Generate Reservation Slip</button>
+      </form>
+      <div id="slip" class="slip"></div>
+      <a id="wa" class="btn-wa" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+      <button id="ics" class="btn-ics" type="button" onclick="dlIcs()">Add to Calendar (.ics)</button>
+      <button id="pr" class="btn-print" type="button" onclick="window.print()">Print / Save PDF Slip</button>
+    </section>
+  </div>
+  <footer>Companion prototype built for Ratnodweep Resort, Pabna · Demo mode only.</footer>
+</main>
+<script>
+const t0=Date.now();let last={};
+function go(e){
+  e.preventDefault();if(document.getElementById('hp').value||Date.now()-t0<1200)return;
+  const code='RDR-'+Math.floor(1000+Math.random()*9000),rm=document.getElementById('rm').value,nm=document.getElementById('nm').value.trim(),dt=document.getElementById('dt').value,nt=document.getElementById('nt').value;
+  last={code,rm,nm,dt,nt};
+  const s=document.getElementById('slip');s.style.display='block';s.textContent='Slip #'+code+' | '+nm+' | '+rm+' | '+nt+' starting '+dt+'.';
+  const wa=document.getElementById('wa');wa.href='https://wa.me/8801730318953?text='+encodeURIComponent('Assalamu Alaikum Ratnodweep Resort, Reservation #'+code+' for '+nm+' ('+rm+', '+nt+') starting '+dt+'.');
+  wa.style.display='block';document.getElementById('ics').style.display='block';document.getElementById('pr').style.display='block';
+}
+function dlIcs(){
+  const d=last.dt.replace(/-/g,'');
+  const txt='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Ratnodweep//Stay//EN\r\nBEGIN:VEVENT\r\nUID:'+last.code+'@ratnodweep\r\nSUMMARY:Ratnodweep Resort: '+last.rm+'\r\nDTSTART;VALUE=DATE:'+d+'\r\nDTEND;VALUE=DATE:'+d+'\r\nLOCATION:Dhaka-Pabna Highway, Jalalpur, Pabna\r\nDESCRIPTION:Slip #'+last.code+' for '+last.nm+' ('+last.nt+')\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='ratnodweep-'+last.code+'.ics';a.click();
+}
+</script>
+</body>
+</html>
